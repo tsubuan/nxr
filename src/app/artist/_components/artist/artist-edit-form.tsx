@@ -1,0 +1,44 @@
+'use client'
+import { useRouter } from "next/navigation"
+import { notifications } from "@mantine/notifications"
+import { updateArtist } from "@/lib/api/artist"
+import { Artist, ArtistProps } from "@/lib/types/artist"
+import ArtistForm from "./artist-form"
+
+export default function ArtistEditForm(props: {
+  artist: Artist,
+}) {
+  const artist = props.artist
+  const router = useRouter()
+
+  const initialValues = {
+    id: artist.id,
+    name: artist.name,
+    unitCode: artist.unitCode,
+    needFix: artist.needFix,
+    checked: artist.checked,
+    sortOrder: artist.sortOrder,
+  }
+
+  const onSubmit = async (edited: ArtistProps) => {
+    updateArtist(edited).then((res) => {
+      if (res.success) {
+        router.push('/artist')
+      } else {
+        notifications.show({
+          title: 'Error',
+          color: 'red',
+          message: res.message,
+        })
+      }
+    })
+  }
+
+  return (
+    <ArtistForm
+      initialValues={initialValues}
+      onSubmit={onSubmit}
+      onCancel={router.back}
+    />
+  )
+}

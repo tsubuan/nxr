@@ -1,0 +1,30 @@
+export type Program = {
+  id: number,
+  code: string,
+  title: string,
+  artists: string,
+  stationCode: string,
+  stationName: string,
+  dateTime: string,
+  radioDate: string,
+  duration: number,
+  artwork: string,
+  description: string,
+  info: string,
+  length: number,
+}
+
+export type ProgramProps = {
+  id: number,
+  code: string,
+  title: string,
+  artists: string,
+  stationCode: string,
+  dateTime: string,
+  duration: number,
+  artwork: string,
+  description: string,
+  info: string,
+  radikoId: number,
+  downloaded: boolean,
+}

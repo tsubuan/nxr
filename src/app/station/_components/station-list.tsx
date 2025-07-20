@@ -1,0 +1,46 @@
+'use client'
+import { useState } from "react"
+import {
+  Checkbox,
+  Image,
+  TableTd,
+  TableTr,
+  Text
+} from "@mantine/core"
+import { Area, Station } from "@/lib/types/station"
+import { updateAreaChecked } from "@/lib/api/station"
+
+export default function StationList(props: {
+  area: Area,
+  stations: Station[],
+}) {
+  const area = props.area
+  const stations = props.stations
+  const [checked, setChecked] = useState(area.checked)
+
+  const toggleChecked = async (check: boolean) => {
+    updateAreaChecked(area.id, check).then(() => {
+      setChecked(check)
+    })
+  }
+
+  const rows = stations.map((station) => (
+    <TableTr key={station.code}>
+      <TableTd width={100}>
+        <Checkbox
+          checked={checked}
+          label={area.name}
+          onChange={(event) => toggleChecked(event.currentTarget.checked)}
+        />
+      </TableTd>
+      <TableTd width={224}><Image src={station.logo} /></TableTd>
+      <TableTd><Text size="xl">{station.name}</Text></TableTd>
+    </TableTr>
+  ))
+
+  return (
+    <>
+      {rows}
+    </>
+  )
+}

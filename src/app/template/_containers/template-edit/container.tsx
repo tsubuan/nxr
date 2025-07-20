@@ -1,0 +1,25 @@
+import { notFound } from "next/navigation"
+import { fetchStationOptions } from "@/lib/api/station"
+import { fetchTemplate } from "@/lib/api/template"
+import TemplateEditForm from "../../_components/template-edit-form"
+
+export default async function TemplateEditContainer(props: {
+  params: Promise<{ id: number }>,
+}) {
+  const { id } = await props.params
+  const [template, stationOptions] = await Promise.all([
+    fetchTemplate(id),
+    fetchStationOptions()
+  ])
+
+  if (!template) {
+    notFound()
+  }
+
+  return (
+    <TemplateEditForm
+      template={template}
+      stationOptions={stationOptions}
+    />
+  )
+}
