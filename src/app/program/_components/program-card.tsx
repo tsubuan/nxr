@@ -1,10 +1,10 @@
-import Link from "next/link"
-import { Button } from "@mantine/core"
-import { IconInfoCircle, IconPlayerPlay } from "@tabler/icons-react"
+import { ButtonGroup } from "@mantine/core"
 import { Program } from "@/lib/types/program"
-import CommonCard from "@/app/_components/common-card"
 import ProgramEditButton from "./program-edit-button"
 import ProgramDeleteButton from "./program-delete-button"
+import ProgramImportMenuButton from "./program-import-menu"
+import ProgramDetailButton from "./program-detail-button"
+import CommonCardWithEditButtons from "@/app/_components/common-card-with-edit-buttons"
 
 export default function ProgramCard(props: {
   program: Program,
@@ -12,7 +12,7 @@ export default function ProgramCard(props: {
   const program = props.program
 
   return (
-    <CommonCard
+    <CommonCardWithEditButtons
       title={program.title}
       stationCode={program.stationCode}
       artwork={program.artwork}
@@ -25,15 +25,10 @@ export default function ProgramCard(props: {
       editButton={<ProgramEditButton {...props} />}
       deleteButton={<ProgramDeleteButton {...props} />}
     >
-      <Button
-        component={Link}
-        size="compact-md"
-        leftSection={program.length>0 ? <IconPlayerPlay /> : <IconInfoCircle />}
-        color={program.length>0 ? 'teal' : 'lime'}
-        href={`/program/${program.id}`}
-      >
-        {program.code}
-      </Button>
-    </CommonCard>
+      <ButtonGroup>
+        <ProgramImportMenuButton {...props} />
+        <ProgramDetailButton {...props} />
+      </ButtonGroup>
+    </CommonCardWithEditButtons>
   )
 }

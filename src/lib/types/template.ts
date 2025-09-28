@@ -6,6 +6,7 @@ export type Template = {
   id: number,
   code: string,
   title: string,
+  titlePattern: string,
   artists: string[],
   artwork: string,
   dayOfWeek: DayOfWeek | null
@@ -19,6 +20,7 @@ export type TemplateProps = {
   id: number,
   code: string,
   title: string,
+  titlePattern: string,
   artists: string[],
   artwork: string,
   dayOfWeek: DayOfWeek | null

@@ -3,11 +3,9 @@ import { IconTrash } from "@tabler/icons-react"
 import { Unit } from "@/lib/types/artist"
 import UnitEditButton from "./unit-edit-button"
 
-type UnitListProps = {
+export default async function UnitList(props: {
   units: Unit[],
-}
-
-export default async function UnitList(props: UnitListProps) {
+}) {
   const units = props.units
 
   const rows = units.map((unit) => (

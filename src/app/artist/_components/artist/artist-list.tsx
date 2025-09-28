@@ -4,11 +4,9 @@ import ArtistEditButton from "./artist-edit-button"
 import ArtistDeleteButton from "./artist-delete-button"
 import ScrollToTop from "@/app/_components/scroll-to-top"
 
-type ArtistListProps = {
+export default async function ArtistList(props: {
   artists: Artist[],
-}
-
-export default async function ArtistList(props: ArtistListProps) {
+}) {
   const artists = props.artists
 
   const rows = artists.map((artist) => (

@@ -39,6 +39,7 @@ export async function updateTemplate(props: TemplateProps): Promise<ApiResponseT
     body: JSON.stringify({
       code: props.code,
       title: props.title,
+      titlePattern: props.titlePattern,
       artists: props.artists,
       artwork: props.artwork,
       dayOfWeek: props.dayOfWeek,
@@ -67,6 +68,7 @@ export async function createTemplate(props: TemplateProps): Promise<ApiResponseT
     body: JSON.stringify({
       code: props.code,
       title: props.title,
+      titlePattern: props.titlePattern,
       artists: props.artists,
       artwork: props.artwork,
       dayOfWeek: props.dayOfWeek,
@@ -79,13 +81,9 @@ export async function createTemplate(props: TemplateProps): Promise<ApiResponseT
     const d = await res.json()
     if (ok) {
       revalidatePath('/template')
-      revalidatePath('/radiko')
+      revalidatePath('/program')
       return { success: true }
     }
     return { success: false, message: d.message }
   })
-}
-
-export const reloadTemplates = async () => {
-  revalidatePath('/template')
 }

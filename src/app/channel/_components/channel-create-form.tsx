@@ -1,12 +1,10 @@
 import { Channel } from "@/lib/types/channel"
-import ChannelForm from "@/app/_components/channel/channel-form"
+import ChannelForm from "./channel-form"
 
-type ChannelCreateFormProps = {
+export default function ChannelCreateForm(props: {
   onSubmit: (channel: Channel) => void,
   onCancel: () => void,
-}
-
-export default function ChannelCreateForm(props: ChannelCreateFormProps) {
+}) {
   const initialValues = {
     id: 0,
     code: '',

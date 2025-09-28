@@ -20,7 +20,7 @@ export default function ArtistCreateForm() {
   const onSubmit = async (edited: ArtistProps) => {
     createArtist(edited).then((res) => {
       if (res.success) {
-        router.push('/artist')
+        router.back()
       } else {
         notifications.show({
           title: 'Error',

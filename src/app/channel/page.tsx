@@ -1,11 +1,16 @@
 import { Suspense } from "react"
-import ChannelListContainer from "./_containers/channel-list"
-import Loading from "../_components/loading"
+import { notFound } from "next/navigation"
+import { fetchChannels } from "@/lib/api/channel"
+import ChannelList from "./_components/channel-list"
 
 export default async function Channel() {
+  const channels = await fetchChannels()
+
+  if (!channels) {
+    notFound()
+  }
+
   return (
-    <Suspense fallback={<Loading />}>
-      <ChannelListContainer />
-    </Suspense>
+    <ChannelList channels={channels} />
   )
 }

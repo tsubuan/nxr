@@ -1,11 +1,23 @@
-import { Suspense } from "react"
-import Loading from "../_components/loading"
-import ProgramListContainer from "./_containers/program-list"
+import { createSerializer, SearchParams } from "nuqs/server"
+import { loadSearchParams, programSearchParams } from "./_components/search-params"
+import { getPrograms } from "@/lib/api/program"
+import { fetchStationOptions } from "@/lib/api/station"
+import SearchProgramList from "./_components/search-program-list"
 
-export default async function Program() {
+type PageProps = {
+  searchParams: Promise<SearchParams>
+}
+
+export default async function ProgramPage({ searchParams }: PageProps) {
+  const { fd, td, st, kw } = await loadSearchParams(searchParams)
+  const serialize = createSerializer(programSearchParams)
+  const query = serialize({ fd, td, st, kw })
+  const [programs, stationOptions] = await Promise.all([
+    getPrograms(query),
+    fetchStationOptions()
+  ])
+
   return (
-    <Suspense fallback={<Loading />}>
-      <ProgramListContainer />
-    </Suspense>
+    <SearchProgramList programs={programs} stationOptions={stationOptions} />
   )
 }

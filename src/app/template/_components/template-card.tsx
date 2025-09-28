@@ -1,7 +1,9 @@
+import { Badge, Button } from "@mantine/core"
 import { Template } from "@/lib/types/template"
-import CommonCard from "@/app/_components/common-card"
 import TemplateEditButton from "./template-edit-button"
 import TempalteDeleteButton from "./template-delete-button"
+import CommonCardWithEditButtons from "@/app/_components/common-card-with-edit-buttons"
+import Link from "next/link"
 
 export default function TemplateCard(props: {
   template: Template,
@@ -9,13 +11,24 @@ export default function TemplateCard(props: {
   const template = props.template
 
   return (
-    <CommonCard
+    <CommonCardWithEditButtons
       title={template.title}
       stationCode={template.stationCode}
       artwork={template.artwork}
       height={130}
       editButton={<TemplateEditButton {...props} />}
       deleteButton={<TempalteDeleteButton {...props} />}
-    />
+    >
+      <Button
+        component={Link}
+        color="lime"
+        size={'xs'}
+        radius={'sm'}
+        href={`/template/${template.id}`}
+        fullWidth
+      >
+        {template.code}
+      </Button>
+    </CommonCardWithEditButtons>
   )
 }

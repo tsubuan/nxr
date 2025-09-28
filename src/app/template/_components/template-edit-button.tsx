@@ -7,6 +7,6 @@ export default function TemplateEditButton(props: {
   const { id } = props.template
 
   return (
-    <EditButton href={`/template/edit/${id}`} />
+    <EditButton href={`/template/${id}/edit`} />
   )
 }

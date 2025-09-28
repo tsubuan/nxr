@@ -1,10 +1,21 @@
 import { Suspense } from "react"
+import { notFound } from "next/navigation"
 import { Tabs, TabsList, TabsPanel, TabsTab, Text } from "@mantine/core"
+import { fetchArtists, fetchUnits } from "@/lib/api/artist"
+import UnitList from "./_components/unit/unit-list"
+import ArtistList from "./_components/artist/artist-list"
 import Loading from "../_components/loading"
-import ArtistListContainer from "./_containers/artists"
-import UnitListContainer from "./_containers/units"
 
 export default async function Artist() {
+  const [artists, units] = await Promise.all([
+    fetchArtists(),
+    fetchUnits()
+  ])
+
+  if (!artists || !units) {
+    notFound()
+  }
+
   return (
     <Tabs defaultValue={'artist'} variant="outline" px={'sm'} mt={'sm'}>
       <TabsList>
@@ -18,12 +29,12 @@ export default async function Artist() {
 
       <TabsPanel value="artist">
         <Suspense fallback={<Loading />}>
-          <ArtistListContainer />
+          <ArtistList artists={artists} />
         </Suspense>
       </TabsPanel>
       <TabsPanel value="unit">
         <Suspense fallback={<Loading />}>
-          <UnitListContainer />
+          <UnitList units={units} />
         </Suspense>
       </TabsPanel>
     </Tabs>

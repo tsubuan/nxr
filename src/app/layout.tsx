@@ -1,5 +1,6 @@
 import '@mantine/core/styles.css'
 import '@mantine/notifications/styles.css'
+import React from 'react'
 import {
   mantineHtmlProps,
   ColorSchemeScript,
@@ -7,7 +8,7 @@ import {
 } from '@mantine/core'
 import { ModalsProvider } from '@mantine/modals'
 import { Notifications } from '@mantine/notifications'
-import React from 'react'
+import { NuqsAdapter } from 'nuqs/adapters/next/app'
 
 export const metadata = {
   title: 'NxR',
@@ -30,7 +31,7 @@ export default function RootLayout({
         <MantineProvider>
           <ModalsProvider>
             {modal}
-            {children}
+            <NuqsAdapter>{children}</NuqsAdapter>
           </ModalsProvider>
           <Notifications />
         </MantineProvider>

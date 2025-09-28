@@ -3,13 +3,11 @@ import { useForm } from "@mantine/form"
 import { ArtistProps } from "@/lib/types/artist"
 import UnitSelect from "./unit-select"
 
-type ArtistFormProps = {
+export default function ArtistForm(props: {
   initialValues: ArtistProps,
   onSubmit: (artist: ArtistProps) => void,
   onCancel: () => void,
-}
-
-export default function ArtistForm(props: ArtistFormProps) {
+}) {
   const form = useForm({
     mode: 'uncontrolled',
     initialValues: props.initialValues,

@@ -1,4 +1,5 @@
 'use server'
+import { revalidatePath } from "next/cache"
 import { Region, Station } from "../types/station"
 import { api, ApiResponseType } from "./api"
 
@@ -30,5 +31,16 @@ export async function updateAreaChecked(id: number, checked: boolean): Promise<A
       return { success: true }
     }
     return { success: false, message: d.message }
+  })
+}
+
+export async function updateRating(id: number, rating: number): Promise<ApiResponseType> {
+  return await api(`station/${id}/${rating}`, {
+    method: "PUT",
+  }).then(async () => {
+    revalidatePath('/station')
+    return { success: true }
+  }).catch(() => {
+    return { success: false, message: 'Failed to update rating.' }
   })
 }

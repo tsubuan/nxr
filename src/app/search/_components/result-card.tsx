@@ -1,0 +1,40 @@
+import { Button } from "@mantine/core"
+import CommonCard from "@/app/_components/common-card"
+import { Program } from "@/lib/types/program"
+import ImportButton from "./import-button"
+import classes from "./result-card.module.css"
+
+export default function ResultCard(props: {
+  program: Program,
+}) {
+  const { program } = props
+
+  return (
+    <CommonCard
+      height={220}
+      title={program.title}
+      stationCode={program.stationCode}
+      artwork={program.artwork}
+      dateTime={program.dateTime}
+      duration={program.duration}
+      artists={program.artists}
+      info={program.info}
+      description={program.description}
+    >
+      {program.id ? (
+        <Button
+          fullWidth
+          disabled
+          className={classes.button}
+          radius="md"
+          size="md"
+        >Imported</Button>
+      ) : (
+        <ImportButton
+          stationCode={program.stationCode}
+          dateTime={program.dateTime}
+        />
+      )}
+    </CommonCard>
+  )
+}

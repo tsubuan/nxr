@@ -2,18 +2,16 @@ import React from "react"
 import { Group } from "@mantine/core"
 import CommonLayout from "../_components/common-layout"
 import NavHeader from "../_components/nav-header"
-import ReloadAll from "../_components/reload-all"
-import ScanProgram from "../_components/scan-program"
+import ScanProgram from "./_components/scan-program"
+import DownloadProgram from "./_components/download-program"
 
-export default function ProgramLayout({
-  children,
-}: {
+export default function ProgramLayout(props: {
   children: React.ReactNode,
 }) {
   const HeaderButtons = (
     <Group>
-      <ReloadAll />
       <ScanProgram />
+      <DownloadProgram />
     </Group>
   )
 
@@ -25,7 +23,7 @@ export default function ProgramLayout({
         />
       }
     >
-      {children}
+      {props.children}
     </CommonLayout>
   )
 }

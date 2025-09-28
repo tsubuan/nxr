@@ -9,6 +9,7 @@ import {
 } from "@mantine/core"
 import { Area, Station } from "@/lib/types/station"
 import { updateAreaChecked } from "@/lib/api/station"
+import StationRating from "./station-rating"
 
 export default function StationList(props: {
   area: Area,
@@ -35,6 +36,7 @@ export default function StationList(props: {
       </TableTd>
       <TableTd width={224}><Image src={station.logo} /></TableTd>
       <TableTd><Text size="xl">{station.name}</Text></TableTd>
+      <TableTd><StationRating {...station} /></TableTd>
     </TableTr>
   ))
 

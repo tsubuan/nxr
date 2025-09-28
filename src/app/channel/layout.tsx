@@ -5,10 +5,7 @@ import { IconPlus } from "@tabler/icons-react"
 import CommonLayout from "../_components/common-layout"
 import NavHeader from "../_components/nav-header"
 
-type ChannelLayoutProps = {
-}
-
-const ChannelLayout: React.FC<React.PropsWithChildren<ChannelLayoutProps>> = props => {
+const ChannelLayout: React.FC<React.PropsWithChildren> = props => {
   const actionIcons = (
     <Group>
       <ActionIcon

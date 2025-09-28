@@ -1,4 +1,5 @@
 'use server'
+import { revalidatePath } from "next/cache"
 import { Artist, ArtistProps, Unit, UnitProps } from "../types/artist"
 import { api, ApiResponseType } from "./api"
 
@@ -45,6 +46,7 @@ export async function createArtist(props: ArtistProps): Promise<ApiResponseType>
     const { ok } = res
     const d = await res.json()
     if (ok) {
+      revalidatePath('/artist')
       return { success: true }
     }
     return { success: false, message: d.message }
@@ -68,6 +70,7 @@ export async function updateArtist(props: ArtistProps): Promise<ApiResponseType>
   }).then(async (res) => {
     const d = await res.json()
     if (res.ok) {
+      revalidatePath('/artist')
       return { success: true }
     }
     return { success: false, message: d.message }

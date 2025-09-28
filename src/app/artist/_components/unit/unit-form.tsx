@@ -2,13 +2,11 @@ import { Fieldset, Stack, TextInput, Switch, Divider, Group, Button, NumberInput
 import { useForm } from "@mantine/form"
 import { UnitProps } from "@/lib/types/artist"
 
-type UnitFormProps = {
+export default function UnionForm(props: {
   initialValues: UnitProps,
   onSubmit: (unit: UnitProps) => void,
   onCancel: () => void,
-}
-
-export default function UnionForm(props: UnitFormProps) {
+}) {
   const form = useForm({
     mode: 'uncontrolled',
     initialValues: props.initialValues,

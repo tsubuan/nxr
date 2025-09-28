@@ -1,0 +1,8 @@
+.button {
+  &:disabled,
+  &[disabled] {
+    background-color: var(--mantine-color-green-8);
+    color: white;
+    cursor: default;
+  }
+}

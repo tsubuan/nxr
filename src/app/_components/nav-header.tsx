@@ -7,19 +7,17 @@ import {
   IconBookmark,
   IconBooks,
   IconBuildingBroadcastTower,
-  IconDashboard,
   IconMenu2,
-  IconNotebook,
   IconRadio,
+  IconSearch,
   IconUsers,
 } from "@tabler/icons-react"
 import ToggleMode from "./toggle-mode"
 import styles from "./nav-header.module.css"
 
 const links = [
-  { link: '/dashboard', label: 'Dashboard', icon: <IconDashboard /> },
-  { link: '/radiko', label: 'Radiko', icon: <IconRadio /> },
-  { link: '/program', label: 'Program', icon: <IconNotebook /> },
+  { link: '/program', label: 'Program', icon: <IconRadio /> },
+  { link: '/search', label: 'Search', icon: <IconSearch /> }, 
   { link: '/template', label: 'Template', icon: <IconBookmark /> },
   { link: '/channel', label: 'Channel', icon: <IconBooks /> },
   { link: '/station', label: 'Station', icon: <IconBuildingBroadcastTower />},

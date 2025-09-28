@@ -1,23 +1,15 @@
 import React from "react"
 import CommonLayout from "../_components/common-layout"
 import NavHeader from "../_components/nav-header"
-import ReloadAll from "../_components/reload-all"
 
-type TemplateLayoutProps = {
-}
-
-const TemplateLayout: React.FC<React.PropsWithChildren<TemplateLayoutProps>> = props => {
+export default function TemplateLayout(props: {
+  children: React.ReactNode,
+}) {
   return (
     <CommonLayout
-      Header={
-        <NavHeader
-          rightSection={<ReloadAll />}
-        />
-      }
+      Header={<NavHeader />}
     >
       {props.children}
     </CommonLayout>
   )
 }
-
-export default TemplateLayout

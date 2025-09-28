@@ -23,7 +23,7 @@ export default function ArtistEditForm(props: {
   const onSubmit = async (edited: ArtistProps) => {
     updateArtist(edited).then((res) => {
       if (res.success) {
-        router.push('/artist')
+        router.back()
       } else {
         notifications.show({
           title: 'Error',

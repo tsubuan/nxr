@@ -1,12 +1,20 @@
+import { notFound } from "next/navigation"
 import { Container } from "@mantine/core"
-import ArtistEditContainer from "../../_containers/edit-artist/container"
+import ArtistEditForm from "../../_components/artist/artist-edit-form"
+import { fetchArtist } from "@/lib/api/artist"
 
 export default async function ArtistEditPage(props: {
   params: Promise<{ id: number }>
 }) {
+    const { id } = await props.params
+    const artist = await fetchArtist(id)
+  if (!artist) {
+    notFound()
+  }
+
   return (
     <Container size={'xs'}>
-      <ArtistEditContainer {...props} />
+      <ArtistEditForm artist={artist} />
     </Container>
   )
 }

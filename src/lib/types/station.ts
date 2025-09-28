@@ -6,6 +6,7 @@ export type Station = {
   logo: string,
   banner: string,
   link: string,
+  rating: number,
 }
 
 export type Area = {

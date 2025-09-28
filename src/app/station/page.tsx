@@ -1,11 +1,13 @@
 import { Suspense } from "react"
+import { fetchRegions } from "@/lib/api/station"
+import RegionList from "./_components/region-list"
 import Loading from "../_components/loading"
-import StationListContainer from "./_containers/station-list"
 
-export default async function Station() {
+export default async function StationPage() {
+  const regions = await fetchRegions()
   return (
     <Suspense fallback={<Loading />}>
-      <StationListContainer />
+      <RegionList regions={regions}/>
     </Suspense>
   )
 }
