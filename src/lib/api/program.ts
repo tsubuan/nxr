@@ -146,6 +146,6 @@ export async function importSingleProgram(stationCode: string, dateTime: string)
     revalidatePath('/program')
     return { success: true }
   }).catch((err) => {
-    return { success: false, message: 'Import failed.' }
+    return { success: false, message: err.message }
   })
 }

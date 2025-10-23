@@ -13,18 +13,21 @@ import {
 import { formatDatetime } from "@/lib/dates"
 import dayjs from "dayjs"
 
-export default function CommonCard(props: {
+export interface CommonCardProps {
   title: string,
   stationCode: string,
+  stationName?: string,
+  artists?: string[],
   artwork?: string,
   dateTime?: string,
   duration?: number,
-  artists?: string[],
-  info?: string,
   description?: string,
+  info?: string,
   height: number,
   children?: React.ReactNode,
-}) {
+}
+
+export default function CommonCard(props: CommonCardProps) {
   const datetime = dayjs(props.dateTime).format('YYYYMMDDHHmmss')
   const info = props.info || ''
   const desc = props.description || ''
@@ -36,6 +39,7 @@ export default function CommonCard(props: {
         <a href={link} target="radiko_page">
           <Image
             src={props.artwork}
+            alt={props.title}
             h={240}
             fallbackSrc="https://placehold.co/320x240?text=Placeholder"
           />
@@ -60,7 +64,10 @@ export default function CommonCard(props: {
             <Text size="md" lineClamp={1}>出演: {props.artists.join("、")}</Text>
           }
           {props.dateTime && props.duration &&
-            <Text>{formatDatetime(props.dateTime, props.duration)}</Text>
+            <Text>日時: {formatDatetime(props.dateTime, props.duration)}</Text>
+          }
+          {props.stationName &&
+            <Text>放送局: {props.stationName}</Text>
           }
           <Space h={'xs'}/>
           <Text c={'dimmed'} size='sm' lineClamp={3}>{info.length > desc.length ? info : desc}</Text>

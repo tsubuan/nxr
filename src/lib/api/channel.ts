@@ -29,6 +29,7 @@ export async function createChannel(props: ChannelProps): Promise<ApiResponseTyp
       link: props.link,
       artwork: props.artwork,
       description: props.description,
+      feedPeriod: props.feedPeriod,
     })
   }).then(async (res) => {
     const { ok } = res
@@ -54,6 +55,7 @@ export async function updateChannel(props: ChannelProps): Promise<ApiResponseTyp
       link: props.link,
       artwork: props.artwork,
       description: props.description,
+      feedPeriod: props.feedPeriod,
     })
   }).then(async (res) => {
     const { ok } = res

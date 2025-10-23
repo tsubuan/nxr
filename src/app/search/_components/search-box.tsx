@@ -5,7 +5,7 @@ import { useQueryState } from "nuqs"
 
 export default function SearchBox() {
   const [keyword, setKeyword] = useQueryState('kw')
-  const [filter, setFilter] = useQueryState('filter', { defaultValue: 'ALL' })
+  const [filter, setFilter] = useQueryState('filter', { defaultValue: 'FUTURE' })
 
   return (
     <Container>

@@ -18,6 +18,7 @@ export default function ChannelEditForm(props: {
     link: channel.link,
     artwork: channel.artwork,
     description: channel.description,
+    feedPeriod: channel.feedPeriod,
   }
 
   const onSubmitEdit = async (edited: Channel) => {

@@ -34,7 +34,7 @@ export default function StationList(props: {
           onChange={(event) => toggleChecked(event.currentTarget.checked)}
         />
       </TableTd>
-      <TableTd width={224}><Image src={station.logo} /></TableTd>
+      <TableTd width={224}><Image src={station.logo} alt={station.code} /></TableTd>
       <TableTd><Text size="xl">{station.name}</Text></TableTd>
       <TableTd><StationRating {...station} /></TableTd>
     </TableTr>

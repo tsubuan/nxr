@@ -18,7 +18,9 @@ export default function ProgramDetail(props: {
           <Center>
             <Image
               radius={'md'}
-              src={program.artwork} w={320}
+              src={program.artwork}
+              alt={program.title}
+              w={320}
               fallbackSrc="https://placehold.co/320x240?text=No+Image"
             />
           </Center>

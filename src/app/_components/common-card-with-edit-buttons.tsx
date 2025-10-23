@@ -1,40 +1,27 @@
 import { Grid, GridCol, Group } from "@mantine/core"
-import CommonCard from "./common-card"
+import CommonCard, { CommonCardProps } from "./common-card"
 
-export default function CommonCardWithEditButtons(props: {
-  title: string,
-  stationCode: string,
-  artwork?: string,
-  dateTime?: string,
-  duration?: number,
-  artists?: string[],
-  info?: string,
-  description?: string,
-  height: number,
-  children?: React.ReactNode,
+interface CommonCardWithEditButtonsProps extends CommonCardProps {
   editButton?: React.ReactNode,
   deleteButton?: React.ReactNode,
-}) {
+}
+
+export default function CommonCardWithEditButtons({
+  children,
+  editButton,
+  deleteButton,
+  ...props
+}: CommonCardWithEditButtonsProps) {
   return (
-    <CommonCard
-      title={props.title}
-      stationCode={props.stationCode}
-      artwork={props.artwork}
-      dateTime={props.dateTime}
-      duration={props.duration}
-      artists={props.artists}
-      info={props.info}
-      description={props.description}
-      height={props.height}
-    >
+    <CommonCard {...props}>
       <Grid align={'center'} mx={1}>
         <GridCol span={'auto'}>
-          {props.children}
+          {children}
         </GridCol>
         <GridCol span={3}>
           <Group justify={'flex-end'} gap={4}>
-            {props.editButton}
-            {props.deleteButton}
+            {editButton}
+            {deleteButton}
           </Group>
         </GridCol>
       </Grid>

@@ -12,6 +12,7 @@ export default function ChannelCreateForm(props: {
     artwork: '',
     description: '',
     link: '',
+    feedPeriod: 14,
   }
 
   return (

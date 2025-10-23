@@ -4,6 +4,7 @@ import {
   Divider,
   Fieldset,
   Group,
+  NumberInput,
   Stack,
   Textarea,
   TextInput
@@ -62,6 +63,13 @@ export default function ChannelForm(props: ChannelFormProps) {
             label="Description"
             key={form.key('description')}
             {...form.getInputProps('description')}
+          />
+          <NumberInput
+            withAsterisk
+            label="Feed Period"
+            min={0}
+            key={form.key('feedPeriod')}
+            {...form.getInputProps('feedPeriod')}
           />
         </Stack>
         <Divider my={'md'} />

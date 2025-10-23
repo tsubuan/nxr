@@ -1,6 +1,6 @@
 'use server'
 
-const API_URL='http://kona.local:8080/api'
+const API_URL=process.env.API_URL || 'http://localhost:18080/api'
 
 export type ApiResponseType = {
   success: boolean,

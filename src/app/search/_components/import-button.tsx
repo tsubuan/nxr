@@ -1,7 +1,7 @@
 'use client'
 import { useActionState } from "react"
 import { useRouter } from "next/navigation"
-import { Button, Container } from "@mantine/core"
+import { Button } from "@mantine/core"
 import { IconDownload } from "@tabler/icons-react"
 import { importSingleProgram } from "@/lib/api/program"
 import { notifications } from "@mantine/notifications"
@@ -34,13 +34,13 @@ export default function ImportButton(props: {
 
   return (
       <Button
-        onClick={importProgram}
+        onClick={action}
         radius="md"
         size="md"
         leftSection={<IconDownload size={16} />}
         loading={isPending}
       >
-        Import Program
+        {!status ?  'Import Program' : 'Importing...'}
       </Button>
   )
 }

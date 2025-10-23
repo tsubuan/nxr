@@ -15,6 +15,7 @@ export default function ProgramCard(props: {
     <CommonCardWithEditButtons
       title={program.title}
       stationCode={program.stationCode}
+      stationName={program.stationName}
       artwork={program.artwork}
       dateTime={program.dateTime}
       duration={program.duration}

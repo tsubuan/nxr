@@ -5,6 +5,7 @@ export type Channel = {
   artwork: string,
   description: string,
   link: string,
+  feedPeriod: number,
 }
 
 export type ChannelProps = Channel

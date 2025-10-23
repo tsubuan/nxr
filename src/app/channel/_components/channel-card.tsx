@@ -13,6 +13,7 @@ export default function ChannelCard(props: {
       <CardSection>
         <Image
           src={channel.artwork}
+          alt={channel.title}
           h={320}
           fallbackSrc="https://placehold.co/320x320?text=No+Image"
         />

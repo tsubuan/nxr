@@ -1,4 +1,4 @@
-import { Badge, Button } from "@mantine/core"
+import { Button } from "@mantine/core"
 import { Template } from "@/lib/types/template"
 import TemplateEditButton from "./template-edit-button"
 import TempalteDeleteButton from "./template-delete-button"
