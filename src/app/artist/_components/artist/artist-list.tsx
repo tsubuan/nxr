@@ -1,5 +1,6 @@
 import { Avatar, Badge, Group, Table, TableScrollContainer, TableTbody, TableTd, TableTh, TableThead, TableTr, Text } from "@mantine/core"
 import { Artist } from "@/lib/types/artist"
+import ArtistCreateButton from "./artist-create-button"
 import ArtistEditButton from "./artist-edit-button"
 import ArtistDeleteButton from "./artist-delete-button"
 import ScrollToTop from "@/app/_components/scroll-to-top"
@@ -36,7 +37,7 @@ export default async function ArtistList(props: {
           <TableTr>
             <TableTh>Name</TableTh>
             <TableTh>Unit</TableTh>
-            <TableTh></TableTh>
+            <TableTh style={{ textAlign: 'right' }}><ArtistCreateButton /></TableTh>
           </TableTr>
         </TableThead>
         <TableTbody>{rows}</TableTbody>

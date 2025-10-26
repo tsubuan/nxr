@@ -11,9 +11,10 @@ export default function ResultCard(props: {
 
   return (
     <CommonCard
-      height={220}
+      height={240}
       title={program.title}
       stationCode={program.stationCode}
+      stationName={program.stationName}
       artwork={program.artwork}
       dateTime={program.dateTime}
       duration={program.duration}

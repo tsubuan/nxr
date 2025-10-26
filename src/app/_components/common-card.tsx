@@ -4,6 +4,9 @@ import {
   Box,
   Card,
   CardSection,
+  HoverCard,
+  HoverCardDropdown,
+  HoverCardTarget,
   Image,
   Space,
   Stack,
@@ -60,17 +63,27 @@ export default function CommonCard(props: CommonCardProps) {
       <Stack gap={'xs'} h={props.height}>
         <Box h={220}>
           <Title order={4} lineClamp={3}>{props.title}</Title>
-          {props.artists &&
-            <Text size="md" lineClamp={1}>出演: {props.artists.join("、")}</Text>
+          {props.stationName &&
+            <Text>{props.stationName}</Text>
           }
           {props.dateTime && props.duration &&
             <Text>日時: {formatDatetime(props.dateTime, props.duration)}</Text>
           }
-          {props.stationName &&
-            <Text>放送局: {props.stationName}</Text>
+          {props.artists &&
+            <Text size="md" lineClamp={1}>出演: {props.artists.join("、")}</Text>
           }
           <Space h={'xs'}/>
-          <Text c={'dimmed'} size='sm' lineClamp={3}>{info.length > desc.length ? info : desc}</Text>
+          {(info || desc) && (
+            <HoverCard shadow={'md'} width={320} openDelay={500}>
+              <HoverCardTarget>
+                <Text c={'dimmed'} size='sm' lineClamp={3}>{info.length > desc.length ? info : desc}</Text>
+              </HoverCardTarget>
+              <HoverCardDropdown>
+                <Text size='sm'>{desc}</Text>
+                <Text size='sm'>{info}</Text>
+              </HoverCardDropdown>
+            </HoverCard>
+          )}
         </Box>
           {props.children}
       </Stack>

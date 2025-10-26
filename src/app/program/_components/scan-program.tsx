@@ -4,6 +4,7 @@ import { ActionIcon } from "@mantine/core"
 import { notifications } from "@mantine/notifications"
 import { IconDeviceImacSearch } from "@tabler/icons-react"
 import { scanProgram } from "@/lib/api/program"
+import { startTransition } from "react"
 
 export default function ScanProgram() {
   const router = useRouter()
@@ -28,7 +29,7 @@ export default function ScanProgram() {
   }
 
   return (
-    <ActionIcon variant="default" onClick={doScan}>
+    <ActionIcon variant="default" onClick={() => startTransition(doScan)}>
       <IconDeviceImacSearch />
     </ActionIcon>
   )

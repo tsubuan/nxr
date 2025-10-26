@@ -17,7 +17,7 @@ export default async function Artist() {
   }
 
   return (
-    <Tabs defaultValue={'artist'} variant="outline" px={'sm'} mt={'sm'}>
+    <Tabs defaultValue={'artist'} variant="outline" px={0} mt={'xs'}>
       <TabsList>
         <TabsTab value="artist">
           <Text fw={500}>Artists</Text>

@@ -1,5 +1,4 @@
 'use client'
-
 import { ComboboxData, Divider, Stack } from "@mantine/core"
 import { Program } from "@/lib/types/program"
 import { StationOptionsContext } from "@/lib/context/station-options-context"
@@ -13,7 +12,7 @@ export default function SearchProgramList(props: {
   return (
     <StationOptionsContext.Provider value={props.stationOptions}>
       <Stack gap={'xs'}>
-        <SearchFilter />
+        <SearchFilter/>
         <Divider size={'xs'} />
         <ProgramList programs={props.programs} />
       </Stack>

@@ -11,12 +11,12 @@ export type CommonLayoutProps = {
   Footer?: React.ReactNode,
 }
 
-const CommonLayout: React.FC<React.PropsWithChildren<CommonLayoutProps>> = props => {
+export default function CommonLayout(props: CommonLayoutProps & React.PropsWithChildren) {
   return (
     <AppShell
-      header={{ height: 52 }}
+      header={{ height: 44 }}
       footer={{ height: 12 }}
-      padding={'sm'}
+      padding={'xs'}
     >
       <AppShellHeader>
         {props.Header}
@@ -30,5 +30,3 @@ const CommonLayout: React.FC<React.PropsWithChildren<CommonLayoutProps>> = props
     </AppShell>
   )
 }
-
-export default CommonLayout

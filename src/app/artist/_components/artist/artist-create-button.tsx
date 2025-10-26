@@ -1,3 +1,4 @@
+'use client'
 import Link from "next/link"
 import { ActionIcon } from "@mantine/core"
 import { IconUserPlus } from "@tabler/icons-react"

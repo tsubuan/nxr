@@ -18,6 +18,6 @@ export default function StationRating(props: {
     }
 
     return (
-        <Rating size="lg" value={value} onChange={setRating} />
+        <Rating size="md" value={value} onChange={setRating} />
     )
 }

@@ -2,6 +2,7 @@ import { TableTr, TableTd, Group, Avatar, ActionIcon, Text, Table, TableScrollCo
 import { IconTrash } from "@tabler/icons-react"
 import { Unit } from "@/lib/types/artist"
 import UnitEditButton from "./unit-edit-button"
+import UnitCreateButton from "./unit-create-button"
 
 export default async function UnitList(props: {
   units: Unit[],
@@ -17,7 +18,7 @@ export default async function UnitList(props: {
         </Group>
       </TableTd>
       <TableTd>
-        <Group gap={0} justify={'flex-end'}>
+        <Group gap={0} justify={'center'}>
           <UnitEditButton unit={unit} />
           <ActionIcon variant={'subtle'} color="red">
             <IconTrash size={24} stroke={1.5} />
@@ -28,12 +29,12 @@ export default async function UnitList(props: {
   ))
 
   return (
-    <TableScrollContainer minWidth={380}>
+    <TableScrollContainer minWidth={'sm'}>
       <Table verticalSpacing={'sm'}>
         <TableThead>
           <TableTr>
             <TableTh>Name</TableTh>
-            <TableTh/>
+            <TableTh style={{ textAlign: 'right' }}><UnitCreateButton /></TableTh>
           </TableTr>
         </TableThead>
         <TableTbody>{rows}</TableTbody>

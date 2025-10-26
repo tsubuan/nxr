@@ -16,13 +16,7 @@ export default function ProgramLayout(props: {
   )
 
   return (
-    <CommonLayout
-      Header={
-        <NavHeader
-          rightSection={HeaderButtons}
-        />
-      }
-    >
+    <CommonLayout Header={<NavHeader rightSection={HeaderButtons} />}>
       {props.children}
     </CommonLayout>
   )

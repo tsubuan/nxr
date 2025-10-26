@@ -25,7 +25,6 @@ const links = [
 ]
 
 type NavHeaderProps = {
-  leftSection?: React.ReactNode,
   rightSection?: React.ReactNode,
 }
 
@@ -54,6 +53,7 @@ export default function NavHeader(props: NavHeaderProps) {
       <Menu.Dropdown>
         {links.map((link) => (
           <Menu.Item
+            leftSection={link.icon}
             key={link.label}
             component={Link}
             href={link.link}
@@ -66,13 +66,12 @@ export default function NavHeader(props: NavHeaderProps) {
   )
 
   return (
-    <>
       <Flex align={'center'} justify={'space-between'} px={'md'}>
         <Group>
+          {menuItems}
           <Group gap={1}>
-            <IconRadio /><Text size='md' fw={700} visibleFrom="sm">NxR</Text>
+            <IconRadio /><Text size='md' fw={700}>NxR</Text>
           </Group>
-          {props.leftSection}
           <Group gap={'sm'} visibleFrom="sm">
             {linkItems}
           </Group>
@@ -80,10 +79,8 @@ export default function NavHeader(props: NavHeaderProps) {
 
         <Group>
           {props.rightSection}
-          {menuItems}
           <ToggleMode />
         </Group>
       </Flex>
-    </>
   )
 }

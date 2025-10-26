@@ -1,6 +1,7 @@
 import { Flex, Stack } from "@mantine/core"
 import { Channel } from "@/lib/types/channel"
-import ChannelItem from "./channel-item"
+import ChannelCard from "./channel-card"
+import ChannelAddButton from "./channel-add-button"
 
 export default function ChannelList(props: {
   channels: Channel[],
@@ -12,11 +13,12 @@ export default function ChannelList(props: {
       <Stack gap={'xs'}>
         <Flex justify={'flex-start'} wrap={'wrap'} gap={'md'} w={'100%'}>
           {channels.map((channel) => (
-            <ChannelItem
+            <ChannelCard
               key={channel.id}
               channel={channel}
             />
           ))}
+          <ChannelAddButton />
         </Flex>
       </Stack>
     </>

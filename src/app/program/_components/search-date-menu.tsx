@@ -2,7 +2,6 @@ import { ActionIcon, Menu } from "@mantine/core"
 import { IconCalendarStats } from "@tabler/icons-react"
 import { parseAsString, useQueryStates } from "nuqs"
 import dayjs, { Dayjs } from "dayjs"
-import { start } from "repl"
 
 export default function SearchDateMenu() {
   const [{ fromDate, toDate }, setDates] = useQueryStates({

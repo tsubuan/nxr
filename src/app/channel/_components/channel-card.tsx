@@ -1,3 +1,4 @@
+'use client'
 import { Badge, Card, CardSection, Flex, Image, Stack, Text, Title } from "@mantine/core"
 import { Channel } from "@/lib/types/channel"
 import ChannelEditButton from "./channel-edit-button"
@@ -29,7 +30,7 @@ export default function ChannelCard(props: {
         {channel.code}
       </Badge>
 
-      <Stack gap={'xs'} h={120}>
+      <Stack gap={'xs'} h={80}>
         <Title order={5} lineClamp={2}>{channel.title}</Title>
         <Text>{channel.description}</Text>
       </Stack>

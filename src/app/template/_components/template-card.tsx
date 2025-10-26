@@ -14,6 +14,7 @@ export default function TemplateCard(props: {
     <CommonCardWithEditButtons
       title={template.title}
       stationCode={template.stationCode}
+      stationName={template.stationName}
       artwork={template.artwork}
       height={130}
       editButton={<TemplateEditButton {...props} />}

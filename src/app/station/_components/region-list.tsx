@@ -1,4 +1,4 @@
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@mantine/core"
+import { Tabs, TabsList, TabsPanel, TabsTab, Text } from "@mantine/core"
 import { Region } from "@/lib/types/station"
 import AreaList from "./area-list"
 
@@ -8,7 +8,10 @@ export default function RegionList(props: {
   const regions = props.regions
 
   const tabsList = regions.map((region) => (
-    <TabsTab key={region.id} value={region.code}>{region.name}</TabsTab>
+    <TabsTab key={region.id} value={region.code}>
+      <Text visibleFrom="sm">{region.name}</Text>
+      <Text hiddenFrom="sm" size='xs'>{region.shortName}</Text>
+    </TabsTab>
   ))
 
   const tabsPanel = regions.map((region) => (

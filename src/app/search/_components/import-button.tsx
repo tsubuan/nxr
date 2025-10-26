@@ -1,5 +1,5 @@
 'use client'
-import { useActionState } from "react"
+import { startTransition, useActionState } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@mantine/core"
 import { IconDownload } from "@tabler/icons-react"
@@ -34,7 +34,7 @@ export default function ImportButton(props: {
 
   return (
       <Button
-        onClick={action}
+        onClick={() => startTransition(action)}
         radius="md"
         size="md"
         leftSection={<IconDownload size={16} />}

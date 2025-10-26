@@ -1,28 +1,10 @@
 import React from "react"
-import Link from "next/link"
-import { ActionIcon, Group } from "@mantine/core"
-import { IconPlus } from "@tabler/icons-react"
 import CommonLayout from "../_components/common-layout"
 import NavHeader from "../_components/nav-header"
 
 const ChannelLayout: React.FC<React.PropsWithChildren> = props => {
-  const actionIcons = (
-    <Group>
-      <ActionIcon
-        title="Create New Channel"
-        component={Link}
-        radius={'xl'}
-        href={'/channel/create'}
-      >
-        <IconPlus />
-      </ActionIcon>
-    </Group>
-  )
-
   return (
-    <CommonLayout
-      Header={<NavHeader rightSection={actionIcons} />}
-    >
+    <CommonLayout Header={<NavHeader />}>
       {props.children}
     </CommonLayout>
   )

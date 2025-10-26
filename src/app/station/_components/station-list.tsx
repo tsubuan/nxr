@@ -25,24 +25,25 @@ export default function StationList(props: {
     })
   }
 
-  const rows = stations.map((station) => (
-    <TableTr key={station.code}>
-      <TableTd width={100}>
-        <Checkbox
-          checked={checked}
-          label={area.name}
-          onChange={(event) => toggleChecked(event.currentTarget.checked)}
-        />
-      </TableTd>
-      <TableTd width={224}><Image src={station.logo} alt={station.code} /></TableTd>
-      <TableTd><Text size="xl">{station.name}</Text></TableTd>
-      <TableTd><StationRating {...station} /></TableTd>
-    </TableTr>
-  ))
-
   return (
     <>
-      {rows}
+    {stations.map((station) => (
+      <TableTr key={station.code}>
+        <TableTd width={100}>
+          <Checkbox
+            checked={checked}
+            label={area.name}
+            onChange={(event) => toggleChecked(event.currentTarget.checked)}
+          />
+        </TableTd>
+        <TableTd width={224} visibleFrom="sm"><Image src={station.logo} alt={station.code} /></TableTd>
+        <TableTd>
+          <Text size="sm" hiddenFrom="sm">{station.name}</Text>
+          <Text size="xl" visibleFrom="sm">{station.name}</Text>
+        </TableTd>
+        <TableTd><StationRating {...station} /></TableTd>
+      </TableTr>
+    ))}
     </>
   )
 }
