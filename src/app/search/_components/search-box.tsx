@@ -1,4 +1,5 @@
 'use client'
+import Form from "next/form"
 import { Button, CloseButton, Container, Group, SegmentedControl, TextInput } from "@mantine/core"
 import { IconSearch } from "@tabler/icons-react"
 import { useQueryState } from "nuqs"
@@ -9,7 +10,7 @@ export default function SearchBox() {
 
   return (
     <Container>
-      <form action="/nxr/search" method="get">
+      <Form action="/search" formAction="/nxr/search">
         <Group gap={"xs"} align="center" justify="center">
         <TextInput
           name="kw"
@@ -40,7 +41,7 @@ export default function SearchBox() {
         />
         <Button type="submit">Search</Button>
         </Group>
-      </form>
+      </Form>
     </Container>
   )
 }
