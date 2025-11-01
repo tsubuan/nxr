@@ -1,3 +1,4 @@
+'use client'
 import { useRouter } from "next/navigation"
 import { ActionIcon } from "@mantine/core"
 import { modals } from "@mantine/modals"

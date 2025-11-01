@@ -1,8 +1,8 @@
-'use client'
 import { Badge, Card, CardSection, Flex, Image, Stack, Text, Title } from "@mantine/core"
 import { Channel } from "@/lib/types/channel"
 import ChannelEditButton from "./channel-edit-button"
 import ChannelDeleteButton from "./channel-delete-button"
+import ChannelFeedButton from "./channel-feed-button"
 
 export default function ChannelCard(props: {
   channel: Channel,
@@ -31,7 +31,10 @@ export default function ChannelCard(props: {
       </Badge>
 
       <Stack gap={'xs'} h={80}>
-        <Title order={5} lineClamp={2}>{channel.title}</Title>
+        <Title order={5} lineClamp={2}>
+          {channel.title}
+          <ChannelFeedButton channelCode={channel.code} webUrl={process.env.WEB_URL || 'http://localhost:3000'} />
+        </Title>
         <Text>{channel.description}</Text>
       </Stack>
 
