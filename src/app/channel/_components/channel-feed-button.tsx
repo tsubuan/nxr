@@ -8,7 +8,7 @@ export default function ChannelFeedButton(props: {
   webUrl: string,
 }) {
   return (
-    <CopyButton value={`${props.webUrl}/feed/${props.channelCode}.xml`}>
+    <CopyButton value={`${props.webUrl}/feed/${props.channelCode}`}>
       {({ copied, copy }) => (
         <Tooltip label={copied ? 'Copied' : 'Copy feed URL'} withArrow position="right">
           <ActionIcon onClick={copy} variant="subtle">
