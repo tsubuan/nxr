@@ -29,7 +29,7 @@ export default function ResultCard(props: {
           className={classes.button}
           radius="md"
           size="md"
-        >Imported</Button>
+        >{program.code || "Imported"}</Button>
       ) : (
         <ImportButton
           stationCode={program.stationCode}

@@ -1,6 +1,7 @@
 'use client'
 import { useRouter } from "next/navigation"
 import { ComboboxData } from "@mantine/core"
+import { notifications } from "@mantine/notifications"
 import { Template, TemplateProps } from "@/lib/types/template"
 import { updateTemplate } from "@/lib/api/template"
 import { StationOptionsContext } from "@/lib/context/station-options-context"
@@ -27,8 +28,20 @@ export default function TemplateEditForm(props: {
   }
 
   const onSubmit = async (edited: TemplateProps) => {
-    updateTemplate(edited).then(() => {
-      router.back()
+    updateTemplate(edited).then((res) => {
+      if (res.success) {
+        router.back()
+        notifications.show({
+          title: 'Success',
+          message: `更新しました: ${edited.title}`
+        })
+      } else {
+        notifications.show({
+          color: 'red',
+          title: 'Error',
+          message: res.message,
+        })
+      }
     })
   }
 
