@@ -5,7 +5,7 @@ import TemplateList from "./_components/template-list"
 import Loading from "../_components/loading"
 
 export default async function TemplatePage() {
-  const templates = await fetchTemplates()
+  const templates = fetchTemplates()
   if (!templates) {
     notFound()
   }

@@ -12,11 +12,10 @@ export default function ImportButton(props: {
   dateTime: string,
 }) {
   const { stationCode, dateTime } = props
-  const datetime = dayjs(dateTime).format('YYYYMMDDHHmmss')
   const router = useRouter()
 
   const importProgram = async () => {
-    const res = await importSingleProgram(stationCode, datetime)
+    const res = await importSingleProgram(stationCode, dateTime)
     if (res.success) {
       router.refresh()
       return true

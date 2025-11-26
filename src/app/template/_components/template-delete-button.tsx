@@ -1,15 +1,15 @@
-import '@mantine/notifications/styles.css'
 import { useRouter } from "next/navigation"
 import { modals } from "@mantine/modals"
 import { notifications } from "@mantine/notifications"
 import { Template } from "@/lib/types/template"
 import { deleteTemplate } from "@/lib/api/template"
 import DeleteButton from "@/app/_components/buttons/delete-button"
+import '@mantine/notifications/styles.css'
 
 export default function TempalteDeleteButton(props: {
   template: Template,
 }) {
-  const template = props.template
+  const { template } = props
   const router = useRouter()
 
   const openDeleteModal = () => {

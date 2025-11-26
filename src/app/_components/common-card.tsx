@@ -62,7 +62,7 @@ export default function CommonCard(props: CommonCardProps) {
 
       <Stack gap={'xs'} h={props.height}>
         <Box h={220}>
-          <Title order={4} lineClamp={3}>{props.title}</Title>
+          <Title order={4} lineClamp={2}>{props.title}</Title>
           {props.stationName &&
             <Text>{props.stationName}</Text>
           }

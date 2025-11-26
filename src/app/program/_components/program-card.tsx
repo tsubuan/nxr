@@ -1,18 +1,18 @@
-import { ButtonGroup } from "@mantine/core"
+import { ButtonGroup, Grid, Group } from "@mantine/core"
 import { Program } from "@/lib/types/program"
+import CommonCard from "@/app/_components/common-card"
 import ProgramEditButton from "./program-edit-button"
 import ProgramDeleteButton from "./program-delete-button"
 import ProgramImportMenuButton from "./program-import-menu"
 import ProgramDetailButton from "./program-detail-button"
-import CommonCardWithEditButtons from "@/app/_components/common-card-with-edit-buttons"
 
 export default function ProgramCard(props: {
   program: Program,
 }) {
-  const program = props.program
+  const { program } = props
 
   return (
-    <CommonCardWithEditButtons
+    <CommonCard
       title={program.title}
       stationCode={program.stationCode}
       stationName={program.stationName}
@@ -23,13 +23,21 @@ export default function ProgramCard(props: {
       info={program.info}
       description={program.description}
       height={240}
-      editButton={<ProgramEditButton {...props} />}
-      deleteButton={<ProgramDeleteButton {...props} />}
     >
-      <ButtonGroup>
-        <ProgramImportMenuButton {...props} />
-        <ProgramDetailButton {...props} />
-      </ButtonGroup>
-    </CommonCardWithEditButtons>
+      <Grid align={'center'} mx={1}>
+        <Grid.Col span={'auto'}>
+          <ButtonGroup>
+            <ProgramImportMenuButton {...props} />
+            <ProgramDetailButton {...props} />
+          </ButtonGroup>
+        </Grid.Col>
+        <Grid.Col span={3}>
+          <Group justify={'flex-end'} gap={4}>
+            <ProgramEditButton {...props} />
+            <ProgramDeleteButton {...props} />
+          </Group>
+        </Grid.Col>
+      </Grid>
+    </CommonCard>
   )
 }

@@ -140,8 +140,15 @@ export async function searchPrograms(kw: string, filter: string): Promise<Readon
 }
 
 export async function importSingleProgram(stationCode: string, dateTime: string): Promise<ApiResponseType> {
-  return await api(`program/import/${stationCode}/${dateTime}`, {
+  return await api(`program/import`, {
     method: "POST",
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      stationCode: stationCode,
+      dateTime: dateTime,
+    })
   }).then(async () => {
     revalidatePath('/program')
     return { success: true }
