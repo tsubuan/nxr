@@ -9,9 +9,9 @@ type PageProps = {
 }
 
 export default async function ProgramPage({ searchParams }: PageProps) {
-  const { fd, td, st, kw } = await loadSearchParams(searchParams)
+  const { fd, td, st, kw, so } = await loadSearchParams(searchParams)
   const serialize = createSerializer(programSearchParams)
-  const query = serialize({ fd, td, st, kw })
+  const query = serialize({ fd, td, st, kw, so })
   const [programs, stationOptions] = await Promise.all([
     getPrograms(query),
     fetchStationOptions()
