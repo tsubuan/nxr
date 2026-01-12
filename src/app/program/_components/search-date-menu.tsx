@@ -15,8 +15,8 @@ export default function SearchDateMenu() {
   })
 
   const setRange = (from: Dayjs, to: Dayjs) => {
-    const fd = from.format('YYYYMMDD')
-    const td = to.format('YYYYMMDD')
+    const fd = from.format('YYYY-MM-DD')
+    const td = to.format('YYYY-MM-DD')
     setDates({ fromDate: fd, toDate: td }, { shallow: false })
   }
 

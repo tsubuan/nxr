@@ -24,8 +24,8 @@ export default function SearchDate() {
       onChange={(dates) => {
         const [fd, td] = dates || [null, null]
         setDates({
-          fromDate: fd ? fd.replaceAll('-', '') : null,
-          toDate: td ? td.replaceAll('-', '') : null
+          fromDate: fd,
+          toDate: td
         }, { shallow: false})
       }}
       leftSection={<IconCalendar />}
