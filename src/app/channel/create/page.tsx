@@ -27,8 +27,8 @@ export default function CreateChannelPage() {
           message: res.message,
           color: 'red',
         })
-        close()
       }
+      close()
     })
   }
 
