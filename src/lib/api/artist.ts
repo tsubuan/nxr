@@ -131,6 +131,8 @@ export async function updateUnit(props: UnitProps): Promise<ApiResponseType> {
   }).then(async (res) => {
     const d = await res.json()
     if (res.ok) {
+      revalidatePath('/unit')
+      revalidatePath('/artist')
       return { success: true }
     }
     return { success: false, message: d.message }
