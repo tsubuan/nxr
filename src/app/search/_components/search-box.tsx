@@ -9,7 +9,7 @@ export default function SearchBox() {
 
   return (
     <Container>
-      <form action="/nxr/search" method="GET">
+      <form action="/search" method="GET">
         <Group gap={"xs"} align="center" justify="center">
         <TextInput
           name="kw"
