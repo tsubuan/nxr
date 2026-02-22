@@ -8,7 +8,6 @@ const nextConfig: NextConfig = {
       allowedOrigins: ["tsubuan.com", "localhost"],
     },
   },
-  basePath: "/nxr",
 }
 
 export default nextConfig
