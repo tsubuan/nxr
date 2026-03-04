@@ -6,9 +6,11 @@ import {
   ColorSchemeScript,
   MantineProvider
 } from '@mantine/core'
+import { DatesProvider } from '@mantine/dates'
 import { ModalsProvider } from '@mantine/modals'
 import { Notifications } from '@mantine/notifications'
 import { NuqsAdapter } from 'nuqs/adapters/next/app'
+import 'dayjs/locale/ja'
 
 export const metadata = {
   title: 'NxR',
@@ -30,8 +32,10 @@ export default function RootLayout({
       <body>
         <MantineProvider>
           <ModalsProvider>
-            {modal}
-            <NuqsAdapter>{children}</NuqsAdapter>
+            <DatesProvider settings={{ locale: 'ja', firstDayOfWeek: 1 }}>
+              {modal}
+              <NuqsAdapter>{children}</NuqsAdapter>
+            </DatesProvider>
           </ModalsProvider>
           <Notifications />
         </MantineProvider>

@@ -17,6 +17,7 @@ export type UnitProps = {
 export type Artist = {
   id: number,
   name: string,
+  birthday: string | null,
   unitCode: string,
   unitName: string,
   needFix: boolean,
@@ -27,6 +28,7 @@ export type Artist = {
 export type ArtistProps = {
   id: number,
   name: string,
+  birthday: string | null,
   unitCode: string,
   needFix: boolean,
   checked: boolean,

@@ -1,4 +1,5 @@
 import { Button, Divider, Fieldset, Group, NumberInput, Stack, Switch, TextInput } from "@mantine/core"
+import { DatePickerInput } from "@mantine/dates"
 import { useForm } from "@mantine/form"
 import { ArtistProps } from "@/lib/types/artist"
 import UnitSelect from "./unit-select"
@@ -30,6 +31,13 @@ export default function ArtistForm(props: {
             label="Name"
             key={form.key('name')}
             {...form.getInputProps('name')}
+          />
+          <DatePickerInput
+            label="Birthday"
+            key={form.key('birthday')}
+            locale="ja"
+            valueFormat="YYYY年MM月DD日"
+            {...form.getInputProps('birthday')}
           />
           <UnitSelect
             label="Unit"

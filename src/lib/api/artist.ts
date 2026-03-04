@@ -37,6 +37,7 @@ export async function createArtist(props: ArtistProps): Promise<ApiResponseType>
     },
     body: JSON.stringify({
       name: props.name,
+      birthday: props.birthday,
       unitCode: props.unitCode,
       needFix: props.needFix,
       checked: props.checked,
@@ -62,6 +63,7 @@ export async function updateArtist(props: ArtistProps): Promise<ApiResponseType>
     },
     body: JSON.stringify({
       name: props.name,
+      birthday: props.birthday,
       unitCode: props.unitCode,
       needFix: props.needFix,
       checked: props.checked,

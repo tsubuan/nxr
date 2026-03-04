@@ -11,6 +11,7 @@ export default function ArtistCreateForm() {
   const initialValues: ArtistProps = {
     id: 0,
     name: '',
+    birthday: null,
     unitCode: '',
     needFix: false,
     checked: false,

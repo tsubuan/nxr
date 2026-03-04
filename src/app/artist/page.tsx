@@ -6,6 +6,8 @@ import UnitList from "./_components/unit/unit-list"
 import ArtistList from "./_components/artist/artist-list"
 import Loading from "../_components/loading"
 
+export const dynamic = 'force-dynamic'
+
 export default async function Artist() {
   const [artists, units] = await Promise.all([
     fetchArtists(),

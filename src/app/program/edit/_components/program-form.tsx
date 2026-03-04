@@ -61,7 +61,7 @@ export default function ProgramForm(props: {
             label="Datetime"
             key={form.key("dateTime")}
             locale="ja"
-            valueFormat="YYYY/MM/DD HH:mm"
+            valueFormat="YYYY年MM月DD日 HH:mm"
             timePickerProps={{ format: '24h', withDropdown: true }}
             {...form.getInputProps('dateTime')}
           />

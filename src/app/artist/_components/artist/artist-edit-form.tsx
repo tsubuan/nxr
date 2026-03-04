@@ -14,6 +14,7 @@ export default function ArtistEditForm(props: {
   const initialValues = {
     id: artist.id,
     name: artist.name,
+    birthday: artist.birthday,
     unitCode: artist.unitCode,
     needFix: artist.needFix,
     checked: artist.checked,
