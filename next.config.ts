@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.0.102", "kona.local", "localhost"],
   experimental: {
     serverActions: {
-      allowedOrigins: ["tsubuan.com", "localhost"],
+      allowedOrigins: ["tsubuan.com", "tsubuan.com:7300","localhost"],
     },
   },
 }
