@@ -32,3 +32,9 @@ export type ProgramProps = {
   info: string,
   tags: string[],
 }
+
+export type SearchProgramProps = {
+  keyword: string,
+  filter: 'future' | 'past' | '',
+  area: string,
+}

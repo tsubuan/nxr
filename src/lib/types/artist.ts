@@ -2,8 +2,11 @@ export type Unit = {
   id: number,
   code: string,
   name: string,
+  avatorUrl: string | null,
+  profileUrl: string | null,
   checked: boolean,
   sortOrder: number,
+  artists: Artist[],
 }
 
 export type UnitProps = {
@@ -17,9 +20,11 @@ export type UnitProps = {
 export type Artist = {
   id: number,
   name: string,
-  birthday: string | null,
   unitCode: string,
   unitName: string,
+  birthday: string | null,
+  avatorUrl: string | null,
+  profileUrl: string | null,
   needFix: boolean,
   checked: boolean,
   sortOrder: number,
@@ -28,8 +33,8 @@ export type Artist = {
 export type ArtistProps = {
   id: number,
   name: string,
-  birthday: string | null,
   unitCode: string,
+  birthday: string | null,
   needFix: boolean,
   checked: boolean,
   sortOrder: number,

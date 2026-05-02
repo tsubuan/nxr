@@ -1,6 +1,6 @@
 'use server'
 import { revalidatePath } from "next/cache"
-import { Program, ProgramProps } from "../types/program"
+import { Program, ProgramProps, SearchProgramProps } from "../types/program"
 import { api, ApiResponseType } from "./api"
 
 export const getPrograms = async (query: string) => {
@@ -127,9 +127,20 @@ export async function scanProgram(): Promise<ApiResponseType> {
   })
 }
 
-export async function searchPrograms(kw: string, filter: string): Promise<ReadonlyArray<Program>> {
-  if (!kw || kw.trim() === '') return []
-  return await api(`program/search?kw=${encodeURIComponent(kw)}&filter=${filter}`).then(async (res) => {
+export async function searchPrograms(props: SearchProgramProps): Promise<ReadonlyArray<Program>> {
+  if (!props.keyword || props.keyword.trim() === '') return []
+  return await api(`program/search`, {
+    method: "POST",
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+    },
+    body: JSON.stringify({
+      keyword: props.keyword,
+      filter: props.filter,
+      area: props.area
+    })
+  }).then(async (res) => {
     const { ok } = res
     const programs = await res.json()
     if (ok) {

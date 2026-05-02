@@ -6,8 +6,8 @@ import { fetchArtist } from "@/lib/api/artist"
 export default async function ArtistEditPage(props: {
   params: Promise<{ id: number }>
 }) {
-    const { id } = await props.params
-    const artist = await fetchArtist(id)
+  const { id } = await props.params
+  const artist = await fetchArtist(id)
   if (!artist) {
     notFound()
   }

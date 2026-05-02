@@ -23,6 +23,11 @@ export const fetchUnit = async (id: number) => {
   return unit
 }
 
+export const fetchUnitByCode = async (code: string) => {
+  const unit: Unit = await api(`unit/${code}`).then((res) => res.json())
+  return unit
+}
+
 export const fetchUnitOptions = async () => {
   const options = await api(`unit/options`).then((res) =>  res.json())
   return options

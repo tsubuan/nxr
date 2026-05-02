@@ -5,7 +5,8 @@ import { useQueryState } from "nuqs"
 
 export default function SearchBox() {
   const [keyword, setKeyword] = useQueryState('kw')
-  const [filter, setFilter] = useQueryState('filter', { defaultValue: 'FUTURE' })
+  const [area, setArea] = useQueryState('area', { defaultValue: '' })
+  const [filter, setFilter] = useQueryState('filter', { defaultValue: 'future' })
 
   return (
     <Container>
@@ -27,15 +28,26 @@ export default function SearchBox() {
           }
         />
         <SegmentedControl
+          name="area"
+          value={area || ''}
+          onChange={setArea}
+          data={[
+            { label: 'ALL', value: '' },
+            { label: 'JP13', value: 'JP13' },
+          ]}
+          defaultValue=""
+          style={{ marginLeft: '10px' }}
+        />
+        <SegmentedControl
           name="filter"
-          value={filter || 'ALL'}
+          value={filter || ''}
           onChange={setFilter}
           data={[
-            { label: 'All', value: 'ALL' },
-            { label: 'Future', value: 'FUTURE' },
-            { label: 'Past', value: 'PAST' },
+            { label: 'All', value: '' },
+            { label: 'Future', value: 'future' },
+            { label: 'Past', value: 'past' },
           ]}
-          defaultValue="ALL"
+          defaultValue="future"
           style={{ marginLeft: '10px' }}
         />
         <Button type="submit">Search</Button>

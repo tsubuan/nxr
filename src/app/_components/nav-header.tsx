@@ -21,7 +21,7 @@ const links = [
   { link: '/template', label: 'Template', icon: <IconBookmark /> },
   { link: '/channel', label: 'Channel', icon: <IconBooks /> },
   { link: '/station', label: 'Station', icon: <IconBuildingBroadcastTower />},
-  { link: '/artist', label: 'Artist', icon: <IconUsers />}
+  { link: '/unit', label: 'Unit', icon: <IconUsers />}
 ]
 
 type NavHeaderProps = {

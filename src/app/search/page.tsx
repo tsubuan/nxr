@@ -8,11 +8,12 @@ export default async function SearchPage({
 }: {
   searchParams: Promise<{
     kw: string | undefined,
-    filter: 'FUTURE' | 'PAST' | 'ALL' |undefined,
+    filter: 'future' | 'past' | undefined,
+    area: string | undefined,
   }>
 }) {
-  const { kw, filter } = await searchParams
-  const programs = await searchPrograms(kw || '', filter || '')
+  const { kw, filter, area } = await searchParams
+  const programs = await searchPrograms({ keyword: kw || '', filter: filter || '', area: area || '' })
 
   return (
     <Stack align="stretch" justify="center" style={{ height: '100%' }} mt={'xs'}>
