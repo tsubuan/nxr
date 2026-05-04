@@ -6,7 +6,7 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint --ext .ts,.tsx ."
   },
   "dependencies": {
     "@mantine/core": "^9.1.1",
@@ -17,6 +17,7 @@
     "@mantine/notifications": "^9.1.1",
     "@next/env": "^16.2.4",
     "@tabler/icons-react": "^3.41.1",
+    "config@latest": "link:eslint/config@latest",
     "dayjs": "^1.11.20",
     "js-md5": "^0.8.3",
     "next": "^16.2.4",

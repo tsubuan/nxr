@@ -1,5 +1,5 @@
-import { Badge, Card, CardSection, Image, OverflowList, Text } from "@mantine/core"
 import Link from "next/link"
+import { Badge, Card, CardSection, Image, OverflowList, Stack, Text } from "@mantine/core"
 
 export default function UnitCard(props: {
   code: string,
@@ -18,8 +18,7 @@ export default function UnitCard(props: {
         component={Link}
         href={`/unit/${props.code}`}
         inheritPadding
-        p={6}
-        withBorder
+        p="xs"
         miw={162}
       >
         <Image
@@ -29,18 +28,20 @@ export default function UnitCard(props: {
         />
       </CardSection>
       <CardSection inheritPadding px="lg">
-        <Text fz="xl">
-          {props.name}
-        </Text>
-        <div style={{ resize: 'horizontal', overflow: 'auto', maxWidth: '100%' }}>
-          <OverflowList
-            data={props.artists}
-            gap={4}
-            maxRows={3}
-            renderOverflow={(items) => <Badge>+{items.length} more</Badge>}
-            renderItem={(item, index) => <Badge key={index}>{item}</Badge>}
-          />
-        </div>
+        <Stack>
+          <Text fz="xl">
+            {props.name}
+          </Text>
+          <div style={{ resize: 'horizontal', overflow: 'auto', maxWidth: '100%' }}>
+            <OverflowList
+              data={props.artists}
+              gap={4}
+              maxRows={3}
+              renderOverflow={(items) => <Badge>+{items.length} more</Badge>}
+              renderItem={(item, index) => <Badge key={index}>{item}</Badge>}
+            />
+          </div>
+        </Stack>
       </CardSection>
     </Card>
   )

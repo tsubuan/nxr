@@ -41,6 +41,7 @@ export async function createArtist(props: ArtistProps): Promise<ApiResponseType>
       'Accept': 'application/json',
     },
     body: JSON.stringify({
+      code: props.code,
       name: props.name,
       birthday: props.birthday,
       unitCode: props.unitCode,
@@ -67,6 +68,7 @@ export async function updateArtist(props: ArtistProps): Promise<ApiResponseType>
       'Accept': 'application/json',
     },
     body: JSON.stringify({
+      code: props.code,
       name: props.name,
       birthday: props.birthday,
       unitCode: props.unitCode,
@@ -116,6 +118,7 @@ export async function createUnit(props: UnitProps): Promise<ApiResponseType> {
     const { ok } = res
     const d = await res.json()
     if (ok) {
+      revalidatePath('/unit')
       return { success: true }
     }
     return { success: false, message: d.message }
@@ -155,6 +158,7 @@ export async function deleteUnit(id: number): Promise<ApiResponseType> {
     },
   }).then(async (res) => {
     if (res.ok) {
+      revalidatePath('/unit')
       return { success: true }
     }
     return { success: false, message: 'Delete failed.' }

@@ -1,7 +1,8 @@
 'use client'
-import { Flex } from "@mantine/core"
+import { Flex, Tooltip } from "@mantine/core"
 import { Unit } from "@/lib/types/artist"
 import UnitCard from "./unit-card"
+import UnitAddButton from "./unit-add-button"
 
 export default function UnitList(props: {
   units: Unit[],
@@ -20,6 +21,9 @@ export default function UnitList(props: {
             artists={unit.artists.map((artist) => artist.name)}
           />
         ))}
+        <Tooltip label="Add New Unit">
+          <UnitAddButton />
+        </Tooltip>
       </Flex>
     </>
   )
