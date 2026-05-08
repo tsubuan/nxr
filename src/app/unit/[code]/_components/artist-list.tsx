@@ -18,7 +18,7 @@ export default function ArtistList(props: {
             name={artist.name}
             unitCode={artist.unitCode}
             unitName={artist.unitName}
-            profileUrl={artist.profileUrl}
+            avatarUrl={artist.avatarUrl}
             birthday={artist.birthday}
           />
         ))}

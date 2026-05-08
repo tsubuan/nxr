@@ -24,7 +24,7 @@ export type Artist = {
   unitCode: string,
   unitName: string,
   birthday: string | null,
-  avatorUrl: string | null,
+  avatarUrl: string | null,
   profileUrl: string | null,
   needFix: boolean,
   checked: boolean,

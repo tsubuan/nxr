@@ -1,15 +1,15 @@
-import { Card, CardSection, Group, Image, Paper, Stack, Text } from "@mantine/core"
+import { Avatar, Card, CardSection, Group, Paper, Stack, Text } from "@mantine/core"
 import ArtistDeleteButton from "./artist-delete-button"
 import ArtistEditButton from "./artist-edit-button"
-import ArtistInfoButton from "./artist-info-button"
+import Link from "next/link"
 
 export default function ArtistCard(props: {
   id: number,
   name: string,
   unitCode: string,
   unitName: string,
-  profileUrl: string | null,
-  birthday?: string | null,
+  avatarUrl: string | null,
+  birthday: string | null,
 }) {
   const cardHeight = 150
 
@@ -21,28 +21,29 @@ export default function ArtistCard(props: {
       w={{ base: '100%', md: '45%' }}
     >
       <CardSection inheritPadding px="xs">
-        <Image
-          src={props.profileUrl || "https://placehold.co/150x150?text=No+Image"}
-          height={cardHeight}
-          alt="Artist Image"
+        <Avatar
+          src={props.avatarUrl}
+          size={cardHeight}
+          alt={props.name}
+          component={Link}
+          href={`${props.unitCode}/${props.id}`}
         />
       </CardSection>
-      <CardSection inheritPadding px="lg">
+      <CardSection inheritPadding px="lg" w="100%">
         <Stack justify="space-around" h={cardHeight}>
           <Paper>
-          <Text fz="xl">
-            {props.name}
-          </Text>
-          <Text fz="md">
-            {props.unitName}
-          </Text>
-          <Text fz="md">
-            {props.birthday ?? "-"}
-          </Text>
+            <Text fz="xl">
+              {props.name}
+            </Text>
+            <Text fz="md">
+              {props.unitName}
+            </Text>
+            <Text fz="md">
+              {props.birthday ?? "-"}
+            </Text>
           </Paper>
 
-          <Group>
-            <ArtistInfoButton {...props} />
+          <Group justify="flex-end">
             <ArtistEditButton {...props} />
             <ArtistDeleteButton {...props} />
           </Group>
