@@ -2,7 +2,7 @@ import { Button, Divider, Fieldset, Group, NumberInput, Stack, Switch, TextInput
 import { DatePickerInput } from "@mantine/dates"
 import { useForm } from "@mantine/form"
 import { ArtistProps } from "@/lib/types/artist"
-import UnitSelect from "../[id]/_components/unit-select"
+import UnitSelect from "./unit-select"
 
 export default function ArtistForm(props: {
   initialValues: ArtistProps,
