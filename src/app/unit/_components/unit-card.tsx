@@ -4,7 +4,7 @@ import { Badge, Card, CardSection, Image, OverflowList, Stack, Text } from "@man
 export default function UnitCard(props: {
   code: string,
   name: string,
-  profileUrl: string | null,
+  avatarUrl: string | null,
   artists: string[],
 }) {
   return (
@@ -22,7 +22,7 @@ export default function UnitCard(props: {
         miw={162}
       >
         <Image
-          src={props.profileUrl || "https://placehold.co/150x100?text=No+Image"}
+          src={props.avatarUrl || "https://placehold.co/150x100?text=No+Image"}
           w={150}
           alt={`${props.name} Profile Image`}
         />

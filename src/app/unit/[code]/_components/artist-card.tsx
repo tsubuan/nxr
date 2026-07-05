@@ -1,10 +1,12 @@
 import { Avatar, Card, CardSection, Group, Paper, Stack, Text } from "@mantine/core"
 import ArtistDeleteButton from "./artist-delete-button"
 import ArtistEditButton from "./artist-edit-button"
+import ArtistRefreshButton from "./artist-refresh-button"
 import Link from "next/link"
 
 export default function ArtistCard(props: {
   id: number,
+  code: string,
   name: string,
   unitCode: string,
   unitName: string,
@@ -44,6 +46,7 @@ export default function ArtistCard(props: {
           </Paper>
 
           <Group justify="flex-end">
+            <ArtistRefreshButton {...props} />
             <ArtistEditButton {...props} />
             <ArtistDeleteButton {...props} />
           </Group>

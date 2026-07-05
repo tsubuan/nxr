@@ -15,6 +15,7 @@ export default function ArtistList(props: {
           <ArtistCard
             id={artist.id}
             key={artist.id}
+            code={artist.code}
             name={artist.name}
             unitCode={artist.unitCode}
             unitName={artist.unitName}

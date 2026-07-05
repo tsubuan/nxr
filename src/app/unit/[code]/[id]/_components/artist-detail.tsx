@@ -2,27 +2,27 @@
 import { useRouter } from "next/navigation"
 import { Badge, Button, Center, Container, Flex, Image, SimpleGrid, Stack, Text, Title } from "@mantine/core"
 import { Carousel, CarouselSlide } from "@mantine/carousel"
-import { Artist } from "@/lib/types/artist"
 import { Profile } from "@/lib/types/profile"
 import '@mantine/carousel/styles.css'
 
 export default function ArtistDetail({
-  artist,
+  name,
+  unitName,
   profile,
 }: {
-  artist: Artist,
+  name: string,
+  unitName: string,
   profile?: Profile,
 }) {
   const router = useRouter()
-  const profileUrls = profile?.profileUrls ? profile.profileUrls : [ artist.profileUrl ]
 
   return (
     <Container fluid p={{ base: 'sm', md: 'md' }}>
       <Title order={2}>
-        {artist.name}
+        {name}
       </Title>
       <Text fz="md">
-        {artist.unitName}
+        {unitName}
       </Text>
 
       <Stack gap={'md'} w="100%" py={'md'}>
@@ -47,7 +47,7 @@ export default function ArtistDetail({
           </Stack>
           <Center>
             <Carousel withIndicators h={{ base: 410, sm: 550 }}>
-              {profileUrls.map((url, index) => (
+              {profile?.profileUrls.map((url, index) => (
                 <CarouselSlide key={index}>
                   <Image
                     src={url}

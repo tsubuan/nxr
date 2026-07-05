@@ -17,7 +17,7 @@ export default function UnitList(props: {
             key={unit.id}
             code={unit.code}
             name={unit.name}
-            profileUrl={unit.profileUrl}
+            avatarUrl={unit.avatarUrl}
             artists={unit.artists.map((artist) => artist.name)}
           />
         ))}

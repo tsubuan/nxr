@@ -1,4 +1,5 @@
 import { Switch } from "@mantine/core"
+import { IconAlarm, IconAlarmOff } from "@tabler/icons-react"
 import { useQueryState } from "nuqs"
 
 export default function SearchScheduled() {
@@ -12,7 +13,9 @@ export default function SearchScheduled() {
     <Switch
       checked={scheculedOnly === 'true'}
       onChange={handleChange}
-      label="Scheduled Only"
+      size="md"
+      onLabel={<IconAlarm size={24} />}
+      offLabel={<IconAlarmOff size={24} />}
     />
   )
 }

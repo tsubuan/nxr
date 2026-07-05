@@ -13,8 +13,8 @@ export default async function ArtistPage({ params }: {
     return notFound()
   }
 
-  const profile = await getProfile(artist.code)
+  const profile = await getProfile(artist.id)
   return (
-    <ArtistDetail artist={artist} profile={profile} />
+    <ArtistDetail name={artist.name} unitName={artist.unitName} profile={profile} />
   )
 }
