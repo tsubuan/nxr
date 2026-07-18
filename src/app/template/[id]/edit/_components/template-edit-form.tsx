@@ -1,16 +1,13 @@
-'use client'
-import { useRouter } from "next/navigation"
-import { ComboboxData } from "@mantine/core"
+"use client"
+import type { ComboboxData } from "@mantine/core"
 import { notifications } from "@mantine/notifications"
-import { Template, TemplateProps } from "@/lib/types/template"
+import { useRouter } from "next/navigation"
 import { updateTemplate } from "@/lib/api/template"
 import { StationOptionsContext } from "@/lib/context/station-options-context"
+import type { Template, TemplateProps } from "@/lib/types/template"
 import TemplateForm from "./template-form"
 
-export default function TemplateEditForm(props: {
-  template: Template,
-  stationOptions: ComboboxData,
-}) {
+export default function TemplateEditForm(props: { template: Template; stationOptions: ComboboxData }) {
   const template = props.template
   const router = useRouter()
 
@@ -31,27 +28,16 @@ export default function TemplateEditForm(props: {
     updateTemplate(edited).then((res) => {
       if (res.success) {
         router.back()
-        notifications.show({
-          title: 'Success',
-          message: `更新しました: ${edited.title}`
-        })
+        notifications.show({ title: "Success", message: `更新しました: ${edited.title}` })
       } else {
-        notifications.show({
-          color: 'red',
-          title: 'Error',
-          message: res.message,
-        })
+        notifications.show({ color: "red", title: "Error", message: res.message })
       }
     })
   }
 
   return (
     <StationOptionsContext value={props.stationOptions}>
-      <TemplateForm
-        initialValues={initialValues}
-        submitLabel="UPDATE"
-        onSubmit={onSubmit}
-      />
+      <TemplateForm initialValues={initialValues} submitLabel="UPDATE" onSubmit={onSubmit} />
     </StationOptionsContext>
   )
 }

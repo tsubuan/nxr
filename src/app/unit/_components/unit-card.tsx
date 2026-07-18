@@ -1,26 +1,10 @@
-import Link from "next/link"
 import { Badge, Card, CardSection, Image, OverflowList, Stack, Text } from "@mantine/core"
+import Link from "next/link"
 
-export default function UnitCard(props: {
-  code: string,
-  name: string,
-  avatarUrl: string | null,
-  artists: string[],
-}) {
+export default function UnitCard(props: { code: string; name: string; avatarUrl: string | null; artists: string[] }) {
   return (
-    <Card
-      padding="sm"
-      withBorder
-      orientation="horizontal"
-      w={{ base: '100%', md: '45%' }}
-    >
-      <CardSection
-        component={Link}
-        href={`/unit/${props.code}`}
-        inheritPadding
-        p="xs"
-        miw={162}
-      >
+    <Card padding="sm" withBorder orientation="horizontal" w={{ base: "100%", md: "45%" }}>
+      <CardSection component={Link} href={`/unit/${props.code}`} inheritPadding p="xs" miw={162}>
         <Image
           src={props.avatarUrl || "https://placehold.co/150x100?text=No+Image"}
           w={150}
@@ -29,10 +13,8 @@ export default function UnitCard(props: {
       </CardSection>
       <CardSection inheritPadding px="lg">
         <Stack>
-          <Text fz="xl">
-            {props.name}
-          </Text>
-          <div style={{ resize: 'horizontal', overflow: 'auto', maxWidth: '100%' }}>
+          <Text fz="xl">{props.name}</Text>
+          <div style={{ resize: "horizontal", overflow: "auto", maxWidth: "100%" }}>
             <OverflowList
               data={props.artists}
               gap={4}

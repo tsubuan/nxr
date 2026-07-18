@@ -1,19 +1,8 @@
-import { Channel } from "@/lib/types/channel"
+import type { Channel } from "@/lib/types/channel"
 import ChannelForm from "./channel-form"
 
-export default function ChannelCreateForm(props: {
-  onSubmit: (channel: Channel) => void,
-  onCancel: () => void,
-}) {
-  const initialValues = {
-    id: 0,
-    code: '',
-    title: '',
-    artwork: '',
-    description: '',
-    link: '',
-    feedPeriod: 14,
-  }
+export default function ChannelCreateForm(props: { onSubmit: (channel: Channel) => void; onCancel: () => void }) {
+  const initialValues = { id: 0, code: "", title: "", artwork: "", description: "", link: "", feedPeriod: 14 }
 
   return (
     <ChannelForm

@@ -1,13 +1,11 @@
-'use client'
-import { useRouter } from "next/navigation"
+"use client"
 import { notifications } from "@mantine/notifications"
-import { Channel } from "@/lib/types/channel"
+import { useRouter } from "next/navigation"
 import { updateChannel } from "@/lib/api/channel"
+import type { Channel } from "@/lib/types/channel"
 import ChannelForm from "./channel-form"
 
-export default function ChannelEditForm(props: {
-  channel: Channel,
-}) {
+export default function ChannelEditForm(props: { channel: Channel }) {
   const channel = props.channel
   const router = useRouter()
 
@@ -26,21 +24,12 @@ export default function ChannelEditForm(props: {
       if (res.success) {
         router.back()
       } else {
-        notifications.show({
-          color: 'red',
-          title: 'Failed',
-          message: res.message,
-        })
+        notifications.show({ color: "red", title: "Failed", message: res.message })
       }
     })
   }
 
   return (
-    <ChannelForm
-      initialValues={initialValues}
-      submitLabel="UPDATE"
-      onSubmit={onSubmitEdit}
-      onCancel={router.back}
-    />
+    <ChannelForm initialValues={initialValues} submitLabel="UPDATE" onSubmit={onSubmitEdit} onCancel={router.back} />
   )
 }

@@ -1,13 +1,10 @@
-import { useRouter } from "next/navigation"
 import { notifications } from "@mantine/notifications"
+import { useRouter } from "next/navigation"
 import { updateArtist } from "@/lib/api/artist"
-import { Artist, ArtistProps } from "@/lib/types/artist"
+import type { Artist, ArtistProps } from "@/lib/types/artist"
 import ArtistForm from "../../../_components/artist-form"
 
-export default function ArtistEditForm(props: {
-  artist: Artist,
-  onCancel: () => void,
-}) {
+export default function ArtistEditForm(props: { artist: Artist; onCancel: () => void }) {
   const artist = props.artist
   const router = useRouter()
 
@@ -27,20 +24,10 @@ export default function ArtistEditForm(props: {
       if (res.success) {
         router.back()
       } else {
-        notifications.show({
-          title: 'Error',
-          color: 'red',
-          message: res.message,
-        })
+        notifications.show({ title: "Error", color: "red", message: res.message })
       }
     })
   }
 
-  return (
-    <ArtistForm
-      initialValues={initialValues}
-      onSubmit={onSubmit}
-      onCancel={props.onCancel}
-    />
-  )
+  return <ArtistForm initialValues={initialValues} onSubmit={onSubmit} onCancel={props.onCancel} />
 }

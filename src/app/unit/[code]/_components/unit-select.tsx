@@ -1,15 +1,10 @@
+import { type ComboboxData, Select, type SelectProps } from "@mantine/core"
 import { useEffect, useState } from "react"
-import { ComboboxData, Select, SelectProps } from "@mantine/core"
 import { fetchUnitOptions } from "@/lib/api/artist"
 
-type UnitSelectProps = SelectProps & {
-  required?: boolean,
-}
+type UnitSelectProps = SelectProps & { required?: boolean }
 
-export default function UnitSelect({
-  required = false,
-  ...rest
-}: UnitSelectProps) {
+export default function UnitSelect({ required = false, ...rest }: UnitSelectProps) {
   const [data, setData] = useState<ComboboxData>([])
 
   useEffect(() => {
@@ -19,12 +14,5 @@ export default function UnitSelect({
     unitOptions()
   }, [])
 
-  return (
-    <Select
-      placeholder="Unit..."
-      data={data}
-      clearable={!required}
-      {...rest}
-    />
-  )
+  return <Select placeholder="Unit..." data={data} clearable={!required} {...rest} />
 }

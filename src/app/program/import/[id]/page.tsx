@@ -1,11 +1,9 @@
-import { notFound } from "next/navigation"
 import { Container } from "@mantine/core"
+import { notFound } from "next/navigation"
 import { fetchProgram } from "@/lib/api/program"
 import ProgramImportForm from "../_components/program-import-form"
 
-export default async function ProgramImportPage(props: {
-  params: Promise<{ id: number }>
-}) {
+export default async function ProgramImportPage(props: { params: Promise<{ id: number }> }) {
   const { id } = await props.params
   const program = await fetchProgram(id)
 
@@ -14,7 +12,7 @@ export default async function ProgramImportPage(props: {
   }
 
   return (
-    <Container size={'sm'}>
+    <Container size={"sm"}>
       <ProgramImportForm program={program} />
     </Container>
   )

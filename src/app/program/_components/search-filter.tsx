@@ -1,20 +1,20 @@
 import { Flex, Group } from "@mantine/core"
-import SearchStation from "./search-station"
+import SearchCalendar from "./search-calendar"
+import SearchFilterButton from "./search-filter-button"
 import SearchKeyword from "./search-keyword"
 import SearchScheduled from "./search-scheduled"
-import SearchFilterButton from "./search-filter-button"
-import SearchCalendar from "./search-calendar"
+import SearchStation from "./search-station"
 
 export default function SearchFilter() {
   return (
-    <Flex justify={'flex-start'} align={'center'} gap={'md'} px={'xs'}>
-      <Group visibleFrom={'sm'}>
+    <Flex justify={"flex-start"} align={"center"} gap={"md"} px={"xs"}>
+      <Group visibleFrom={"sm"}>
         <SearchCalendar />
         <SearchStation />
         <SearchKeyword />
         <SearchScheduled />
       </Group>
-      <SearchFilterButton hiddenFrom={'sm'} />
+      <SearchFilterButton hiddenFrom={"sm"} />
     </Flex>
   )
 }

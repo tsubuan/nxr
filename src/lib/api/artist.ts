@@ -1,7 +1,7 @@
-'use server'
+"use server"
 import { revalidatePath } from "next/cache"
-import { Artist, ArtistProps, Unit, UnitProps } from "../types/artist"
-import { api, ApiResponseType } from "./api"
+import type { Artist, ArtistProps, Unit, UnitProps } from "@/lib/types/artist"
+import { type ApiResponseType, api } from "./api"
 
 export const fetchArtists = async () => {
   const artists: Artist[] = await api(`artist`).then((res) => res.json())
@@ -29,7 +29,7 @@ export const fetchUnitByCode = async (code: string) => {
 }
 
 export const fetchUnitOptions = async () => {
-  const options = await api(`unit/options`).then((res) =>  res.json())
+  const options = await api(`unit/options`).then((res) => res.json())
   return options
 }
 
@@ -37,8 +37,8 @@ export async function createArtist(props: ArtistProps): Promise<ApiResponseType>
   return await api(`artist`, {
     method: "POST",
     headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
+      "Content-Type": "application/json",
+      Accept: "application/json",
     },
     body: JSON.stringify({
       code: props.code,
@@ -48,12 +48,12 @@ export async function createArtist(props: ArtistProps): Promise<ApiResponseType>
       needFix: props.needFix,
       checked: props.checked,
       sortOrder: props.sortOrder,
-    })
+    }),
   }).then(async (res) => {
     const { ok } = res
     const d = await res.json()
     if (ok) {
-      revalidatePath('/artist')
+      revalidatePath("/artist")
       return { success: true }
     }
     return { success: false, message: d.message }
@@ -64,8 +64,8 @@ export async function updateArtist(props: ArtistProps): Promise<ApiResponseType>
   return await api(`artist/${props.id}`, {
     method: "PUT",
     headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
+      "Content-Type": "application/json",
+      Accept: "application/json",
     },
     body: JSON.stringify({
       code: props.code,
@@ -75,11 +75,11 @@ export async function updateArtist(props: ArtistProps): Promise<ApiResponseType>
       needFix: props.needFix,
       checked: props.checked,
       sortOrder: props.sortOrder,
-    })
+    }),
   }).then(async (res) => {
     const d = await res.json()
     if (res.ok) {
-      revalidatePath('/artist')
+      revalidatePath("/artist")
       return { success: true }
     }
     return { success: false, message: d.message }
@@ -90,14 +90,14 @@ export async function deleteArtist(id: number): Promise<ApiResponseType> {
   return await api(`artist/${id}`, {
     method: "DELETE",
     headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
+      "Content-Type": "application/json",
+      Accept: "application/json",
     },
   }).then(async (res) => {
     if (res.ok) {
       return { success: true }
     }
-    return { success: false, message: 'Delete failed.' }
+    return { success: false, message: "Delete failed." }
   })
 }
 
@@ -105,20 +105,15 @@ export async function createUnit(props: UnitProps): Promise<ApiResponseType> {
   return await api(`unit`, {
     method: "POST",
     headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
+      "Content-Type": "application/json",
+      Accept: "application/json",
     },
-    body: JSON.stringify({
-      code: props.code,
-      name: props.name,
-      checked: props.checked,
-      sortOrder: props.sortOrder,
-    })
+    body: JSON.stringify({ code: props.code, name: props.name, checked: props.checked, sortOrder: props.sortOrder }),
   }).then(async (res) => {
     const { ok } = res
     const d = await res.json()
     if (ok) {
-      revalidatePath('/unit')
+      revalidatePath("/unit")
       return { success: true }
     }
     return { success: false, message: d.message }
@@ -129,20 +124,15 @@ export async function updateUnit(props: UnitProps): Promise<ApiResponseType> {
   return await api(`unit/${props.id}`, {
     method: "PUT",
     headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
+      "Content-Type": "application/json",
+      Accept: "application/json",
     },
-    body: JSON.stringify({
-      code: props.code,
-      name: props.name,
-      checked: props.checked,
-      sortOrder: props.sortOrder,
-    })
+    body: JSON.stringify({ code: props.code, name: props.name, checked: props.checked, sortOrder: props.sortOrder }),
   }).then(async (res) => {
     const d = await res.json()
     if (res.ok) {
-      revalidatePath('/unit')
-      revalidatePath('/artist')
+      revalidatePath("/unit")
+      revalidatePath("/artist")
       return { success: true }
     }
     return { success: false, message: d.message }
@@ -153,14 +143,14 @@ export async function deleteUnit(id: number): Promise<ApiResponseType> {
   return await api(`unit/${id}`, {
     method: "DELETE",
     headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
+      "Content-Type": "application/json",
+      Accept: "application/json",
     },
   }).then(async (res) => {
     if (res.ok) {
-      revalidatePath('/unit')
+      revalidatePath("/unit")
       return { success: true }
     }
-    return { success: false, message: 'Delete failed.' }
+    return { success: false, message: "Delete failed." }
   })
 }

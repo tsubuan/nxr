@@ -1,18 +1,13 @@
 import { DatePickerInput } from "@mantine/dates"
 import { IconCalendar } from "@tabler/icons-react"
 import { parseAsString, useQueryStates } from "nuqs"
-import '@mantine/dates/styles.css'
+import "@mantine/dates/styles.css"
 
 export default function SearchDate() {
-  const [{ fromDate, toDate }, setDates] = useQueryStates({
-    fromDate: parseAsString,
-    toDate: parseAsString,
-  }, {
-    urlKeys: {
-      fromDate: 'fd',
-      toDate: 'td'
-    }
-  })
+  const [{ fromDate, toDate }, setDates] = useQueryStates(
+    { fromDate: parseAsString, toDate: parseAsString },
+    { urlKeys: { fromDate: "fd", toDate: "td" } },
+  )
 
   return (
     <DatePickerInput
@@ -23,13 +18,10 @@ export default function SearchDate() {
       value={[fromDate, toDate]}
       onChange={(dates) => {
         const [fd, td] = dates || [null, null]
-        setDates({
-          fromDate: fd,
-          toDate: td
-        }, { shallow: false})
+        setDates({ fromDate: fd, toDate: td }, { shallow: false })
       }}
       leftSection={<IconCalendar />}
-      style={{ width: '17em' }}
+      style={{ width: "17em" }}
     />
   )
 }

@@ -1,24 +1,15 @@
-import Link from "next/link"
 import { Button, Menu } from "@mantine/core"
-import {
-  IconBookmark,
-  IconCheck,
-  IconPlus,
-  IconInfoCircle,
-  IconLibrary,
-  IconPlayerPlay
-} from "@tabler/icons-react"
-import { Program } from "@/lib/types/program"
+import { IconBookmark, IconCheck, IconInfoCircle, IconLibrary, IconPlayerPlay, IconPlus } from "@tabler/icons-react"
+import Link from "next/link"
+import type { Program } from "@/lib/types/program"
 
-export default function ProgramImportMenuButton(props: {
-  program: Program,
-}) {
+export default function ProgramImportMenuButton(props: { program: Program }) {
   const { id, code, templateCode, downloaded } = props.program
 
   return (
     <Menu>
       <Menu.Target>
-        <Button size={'compact-md'} color="lime">
+        <Button size={"compact-md"} color="lime">
           {downloaded ? <IconPlayerPlay /> : code ? <IconCheck /> : <IconPlus />}
         </Button>
       </Menu.Target>
@@ -32,12 +23,7 @@ export default function ProgramImportMenuButton(props: {
         >
           Create Template
         </Menu.Item>
-        <Menu.Item
-          component={Link}
-          leftSection={<IconLibrary />}
-          disabled={!!code}
-          href={`/program/import/${id}`}
-        >
+        <Menu.Item component={Link} leftSection={<IconLibrary />} disabled={!!code} href={`/program/import/${id}`}>
           Import Program
         </Menu.Item>
         <Menu.Item

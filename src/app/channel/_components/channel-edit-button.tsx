@@ -1,12 +1,10 @@
-'use client'
-import Link from "next/link"
+"use client"
 import { ActionIcon } from "@mantine/core"
 import { IconPencil } from "@tabler/icons-react"
-import { Channel } from "@/lib/types/channel"
+import Link from "next/link"
+import type { Channel } from "@/lib/types/channel"
 
-export default function ChannelEditButton(props: {
-  channel: Channel,
-}) {
+export default function ChannelEditButton(props: { channel: Channel }) {
   const { id } = props.channel
 
   return (

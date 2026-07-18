@@ -1,25 +1,25 @@
 import { Button, Divider, Fieldset, Group, NumberInput, Stack, TagsInput, Textarea, TextInput } from "@mantine/core"
-import { useForm } from "@mantine/form"
 import { DateTimePicker } from "@mantine/dates"
-import { ProgramProps } from "@/lib/types/program"
-import StationSelect from "@/app/_components/station-select"
+import { useForm } from "@mantine/form"
 import { useRouter } from "next/navigation"
+import StationSelect from "@/app/_components/station-select"
+import type { ProgramProps } from "@/lib/types/program"
 
 export default function ProgramForm(props: {
-  initialValues: ProgramProps,
-  submitLabel?: string,
-  onSubmit: (program: ProgramProps) => void,
+  initialValues: ProgramProps
+  submitLabel?: string
+  onSubmit: (program: ProgramProps) => void
 }) {
   const router = useRouter()
   const form = useForm({
-    mode: 'uncontrolled',
+    mode: "uncontrolled",
     initialValues: props.initialValues,
 
     validate: {
-      code: (value) => !value || (/^[0-9A-Za-z_]+$/.test(value) ? null : 'Invalid code'),
-      stationCode: (value) => (/^[0-9A-Za-z_]+$/.test(value) ? null : 'Invalid station code'),
-      title: (value) => (/^\s*$/.test(value) ? 'Title required.' : null),
-      duration: (value) => (value > 0) ? null : 'Duration required',
+      code: (value) => !value || (/^[0-9A-Za-z_]+$/.test(value) ? null : "Invalid code"),
+      stationCode: (value) => (/^[0-9A-Za-z_]+$/.test(value) ? null : "Invalid station code"),
+      title: (value) => (/^\s*$/.test(value) ? "Title required." : null),
+      duration: (value) => (value > 0 ? null : "Duration required"),
     },
   })
 
@@ -30,71 +30,37 @@ export default function ProgramForm(props: {
   return (
     <form onSubmit={form.onSubmit(handleSubmit)}>
       <Fieldset legend="Program">
-        <Stack gap={'md'}>
-          <TextInput
-            withAsterisk
-            label="Code"
-            key={form.key('code')}
-            {...form.getInputProps('code')}
-          />
+        <Stack gap={"md"}>
+          <TextInput withAsterisk label="Code" key={form.key("code")} {...form.getInputProps("code")} />
           <StationSelect
             withAsterisk
             required
             label="Station"
-            key={form.key('stationCode')}
-            {...form.getInputProps('stationCode')}
+            key={form.key("stationCode")}
+            {...form.getInputProps("stationCode")}
           />
-          <TextInput
-            withAsterisk
-            label="Title"
-            key={form.key('title')}
-            {...form.getInputProps('title')}
-          />
-          <TagsInput
-            withAsterisk
-            label="Artists"
-            key={form.key('artists')}
-            {...form.getInputProps('artists')}
-          />
+          <TextInput withAsterisk label="Title" key={form.key("title")} {...form.getInputProps("title")} />
+          <TagsInput withAsterisk label="Artists" key={form.key("artists")} {...form.getInputProps("artists")} />
           <DateTimePicker
             withAsterisk
             label="Datetime"
             key={form.key("dateTime")}
             locale="ja"
             valueFormat="YYYY年MM月DD日 HH:mm"
-            timePickerProps={{ format: '24h', withDropdown: true }}
-            {...form.getInputProps('dateTime')}
+            timePickerProps={{ format: "24h", withDropdown: true }}
+            {...form.getInputProps("dateTime")}
           />
-          <NumberInput
-            withAsterisk
-            label="Duration"
-            key={form.key('duration')}
-            {...form.getInputProps('duration')}
-          />
-          <TextInput
-            label="Artwork"
-            key={form.key('artwork')}
-            {...form.getInputProps('artwork')}
-          />
-          <Textarea
-            label="Description"
-            key={form.key('description')}
-            {...form.getInputProps('description')}
-          />
-          <Textarea
-            label="Info"
-            key={form.key('info')}
-            {...form.getInputProps('info')}
-          />
+          <NumberInput withAsterisk label="Duration" key={form.key("duration")} {...form.getInputProps("duration")} />
+          <TextInput label="Artwork" key={form.key("artwork")} {...form.getInputProps("artwork")} />
+          <Textarea label="Description" key={form.key("description")} {...form.getInputProps("description")} />
+          <Textarea label="Info" key={form.key("info")} {...form.getInputProps("info")} />
         </Stack>
-        <Divider my={'md'} />
+        <Divider my={"md"} />
         <Group justify="flex-end">
           <Button color="red" onClick={router.back}>
             CANCEL
           </Button>
-          <Button type="submit">
-            {props.submitLabel || 'SUBMIT'}
-          </Button>
+          <Button type="submit">{props.submitLabel || "SUBMIT"}</Button>
         </Group>
       </Fieldset>
     </form>

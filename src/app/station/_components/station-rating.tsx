@@ -1,23 +1,18 @@
-import { useState } from "react"
 import { Rating } from "@mantine/core"
+import { useState } from "react"
 import { updateRating } from "@/lib/api/station"
 
-export default function StationRating(props: {
-    id: number,
-    rating: number,
-}) {
-    const { id, rating } = props
-    const [value, setValue] = useState(rating)
+export default function StationRating(props: { id: number; rating: number }) {
+  const { id, rating } = props
+  const [value, setValue] = useState(rating)
 
-    const setRating = async (rating: number) => {
-        updateRating(id, rating).then((res) => {
-            if (res.success) {
-                setValue(rating)
-            }
-        })
-    }
+  const setRating = async (rating: number) => {
+    updateRating(id, rating).then((res) => {
+      if (res.success) {
+        setValue(rating)
+      }
+    })
+  }
 
-    return (
-        <Rating size="md" value={value} onChange={setRating} />
-    )
+  return <Rating size="md" value={value} onChange={setRating} />
 }

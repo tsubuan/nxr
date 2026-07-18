@@ -1,14 +1,12 @@
-'use client'
-import Link from "next/link"
+"use client"
 import { Button, Grid, GridCol, Group } from "@mantine/core"
-import { Template } from "@/lib/types/template"
+import Link from "next/link"
 import CommonCard from "@/app/_components/common-card"
-import TemplateEditButton from "./template-edit-button"
+import type { Template } from "@/lib/types/template"
 import TempalteDeleteButton from "./template-delete-button"
+import TemplateEditButton from "./template-edit-button"
 
-export default function TemplateCard(props: {
-  template: Template,
-}) {
+export default function TemplateCard(props: { template: Template }) {
   const template = props.template
 
   return (
@@ -19,21 +17,14 @@ export default function TemplateCard(props: {
       artwork={template.artwork}
       height={130}
     >
-      <Grid align={'center'} mx={1}>
-        <GridCol span={'auto'}>
-          <Button
-            component={Link}
-            color="lime"
-            size={'xs'}
-            radius={'sm'}
-            href={`/template/${template.id}`}
-            fullWidth
-          >
+      <Grid align={"center"} mx={1}>
+        <GridCol span={"auto"}>
+          <Button component={Link} color="lime" size={"xs"} radius={"sm"} href={`/template/${template.id}`} fullWidth>
             {template.code}
           </Button>
         </GridCol>
         <GridCol span={3}>
-          <Group justify={'flex-end'} gap={4}>
+          <Group justify={"flex-end"} gap={4}>
             <TemplateEditButton {...props} />
             <TempalteDeleteButton {...props} />
           </Group>

@@ -1,4 +1,4 @@
-'use client'
+"use client"
 
 import { ActionIcon, Affix, Transition } from "@mantine/core"
 import { useWindowScroll } from "@mantine/hooks"
@@ -9,14 +9,9 @@ export default function ScrollToTop() {
 
   return (
     <Affix position={{ bottom: 20, right: 20 }}>
-      <Transition transition={'slide-up'} mounted={scroll.y > 0}>
+      <Transition transition={"slide-up"} mounted={scroll.y > 0}>
         {(transitionStyles) => (
-          <ActionIcon
-            size={'xl'}
-            radius={'xl'}
-            style={transitionStyles}
-            onClick={() => scrollTo({ y: 0})}
-          >
+          <ActionIcon size={"xl"} radius={"xl"} style={transitionStyles} onClick={() => scrollTo({ y: 0 })}>
             <IconArrowBarToUp size={24} />
           </ActionIcon>
         )}

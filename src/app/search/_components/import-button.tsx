@@ -1,15 +1,12 @@
-'use client'
-import { startTransition, useActionState } from "react"
-import { useRouter } from "next/navigation"
+"use client"
 import { Button } from "@mantine/core"
-import { IconDownload } from "@tabler/icons-react"
-import { importSingleProgram } from "@/lib/api/program"
 import { notifications } from "@mantine/notifications"
+import { IconDownload } from "@tabler/icons-react"
+import { useRouter } from "next/navigation"
+import { startTransition, useActionState } from "react"
+import { importSingleProgram } from "@/lib/api/program"
 
-export default function ImportButton(props: {
-  stationCode: string,
-  dateTime: string,
-}) {
+export default function ImportButton(props: { stationCode: string; dateTime: string }) {
   const { stationCode, dateTime } = props
   const router = useRouter()
 
@@ -19,11 +16,7 @@ export default function ImportButton(props: {
       router.refresh()
       return true
     } else {
-      notifications.show({
-        color: 'red',
-        title: 'Error',
-        message: res.message,
-      })
+      notifications.show({ color: "red", title: "Error", message: res.message })
       return false
     }
   }
@@ -31,14 +24,14 @@ export default function ImportButton(props: {
   const [status, action, isPending] = useActionState(importProgram, false)
 
   return (
-      <Button
-        onClick={() => startTransition(action)}
-        radius="md"
-        size="md"
-        leftSection={<IconDownload size={16} />}
-        loading={isPending}
-      >
-        {!status ?  'Import Program' : 'Importing...'}
-      </Button>
+    <Button
+      onClick={() => startTransition(action)}
+      radius="md"
+      size="md"
+      leftSection={<IconDownload size={16} />}
+      loading={isPending}
+    >
+      {!status ? "Import Program" : "Importing..."}
+    </Button>
   )
 }

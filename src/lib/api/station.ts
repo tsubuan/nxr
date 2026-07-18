@@ -1,7 +1,7 @@
-'use server'
+"use server"
 import { revalidatePath } from "next/cache"
-import { Region, Station } from "../types/station"
-import { api, ApiResponseType } from "./api"
+import type { Region, Station } from "@/lib/types/station"
+import { type ApiResponseType, api } from "./api"
 
 export const fetchStations = async () => {
   const stations = await api(`station`).then((res) => res.json())
@@ -22,7 +22,7 @@ export async function updateAreaChecked(id: number, checked: boolean): Promise<A
   return await api(`area/${id}/${checked}`, {
     method: "PUT",
     headers: {
-      'Accept': 'application/json',
+      Accept: "application/json",
     },
   }).then(async (res) => {
     const { ok } = res
@@ -37,10 +37,12 @@ export async function updateAreaChecked(id: number, checked: boolean): Promise<A
 export async function updateRating(id: number, rating: number): Promise<ApiResponseType> {
   return await api(`station/${id}/${rating}`, {
     method: "PUT",
-  }).then(async () => {
-    revalidatePath('/station')
-    return { success: true }
-  }).catch(() => {
-    return { success: false, message: 'Failed to update rating.' }
   })
+    .then(async () => {
+      revalidatePath("/station")
+      return { success: true }
+    })
+    .catch(() => {
+      return { success: false, message: "Failed to update rating." }
+    })
 }

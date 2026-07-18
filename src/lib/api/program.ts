@@ -1,16 +1,15 @@
-'use server'
+"use server"
 import { revalidatePath } from "next/cache"
-import { Program, ProgramProps, SearchProgramProps } from "../types/program"
-import { api, ApiResponseType } from "./api"
+import type { Program, ProgramProps, SearchProgramProps } from "../types/program"
+import { type ApiResponseType, api } from "./api"
 
 export const getPrograms = async (query: string) => {
-  const programs = await api(`program${query}`, {
-    method: "GET",
-  }).then((res) => res.json())
-  .catch((err) => {
-    console.error(err)
-    return []
-  })
+  const programs = await api(`program${query}`, { method: "GET" })
+    .then((res) => res.json())
+    .catch((err) => {
+      console.error(err)
+      return []
+    })
   return programs as Program[]
 }
 
@@ -33,15 +32,15 @@ export async function deleteProgram(id: number): Promise<ApiResponseType> {
   return await api(`program/${id}`, {
     method: "DELETE",
     headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
+      "Content-Type": "application/json",
+      Accept: "application/json",
     },
   }).then(async (res) => {
     if (res.ok) {
-      revalidatePath('/program')
+      revalidatePath("/program")
       return { success: true }
     }
-    return { success: false, message: 'Delete failed.' }
+    return { success: false, message: "Delete failed." }
   })
 }
 
@@ -49,8 +48,8 @@ export async function updateProgram(props: ProgramProps): Promise<ApiResponseTyp
   return await api(`program/${props.id}`, {
     method: "PUT",
     headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
+      "Content-Type": "application/json",
+      Accept: "application/json",
     },
     body: JSON.stringify({
       code: props.code,
@@ -62,12 +61,12 @@ export async function updateProgram(props: ProgramProps): Promise<ApiResponseTyp
       artwork: props.artwork,
       description: props.description,
       info: props.info,
-    })
+    }),
   }).then(async (res) => {
     const { ok } = res
     const d = await res.json()
     if (ok) {
-      revalidatePath('/program')
+      revalidatePath("/program")
       return { success: true }
     }
     return { success: false, message: d.message }
@@ -78,14 +77,14 @@ export async function updateProgramCode(id: number, code: string): Promise<ApiRe
   return await api(`program/${id}/${code}`, {
     method: "PUT",
     headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
+      "Content-Type": "application/json",
+      Accept: "application/json",
     },
   }).then(async (res) => {
     const { ok } = res
     const d = await res.json()
     if (ok) {
-      revalidatePath('/program')
+      revalidatePath("/program")
       return { success: true }
     }
     return { success: false, message: d.message }
@@ -97,7 +96,7 @@ export async function downloadProgram(date: string): Promise<ApiResponseType> {
     const { ok } = res
     const d = await res.json()
     if (ok) {
-      revalidatePath('/program')
+      revalidatePath("/program")
       return { success: true }
     }
     return { success: false, message: d.message }
@@ -120,26 +119,22 @@ export async function scanProgram(): Promise<ApiResponseType> {
     const { ok } = res
     const d = await res.json()
     if (ok) {
-      revalidatePath('/program')
-      return { success: true, message: `${d || 'No'} downloaded programs found` }
+      revalidatePath("/program")
+      return { success: true, message: `${d || "No"} downloaded programs found` }
     }
     return { success: false, message: d.message }
   })
 }
 
 export async function searchPrograms(props: SearchProgramProps): Promise<ReadonlyArray<Program>> {
-  if (!props.keyword || props.keyword.trim() === '') return []
+  if (!props.keyword || props.keyword.trim() === "") return []
   return await api(`program/search`, {
     method: "POST",
     headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
+      "Content-Type": "application/json",
+      Accept: "application/json",
     },
-    body: JSON.stringify({
-      keyword: props.keyword,
-      filter: props.filter,
-      area: props.area
-    })
+    body: JSON.stringify({ keyword: props.keyword, filter: props.filter, area: props.area }),
   }).then(async (res) => {
     const { ok } = res
     const programs = await res.json()
@@ -154,16 +149,15 @@ export async function importSingleProgram(stationCode: string, dateTime: string)
   return await api(`program/import`, {
     method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      stationCode: stationCode,
-      dateTime: dateTime,
-    })
-  }).then(async () => {
-    revalidatePath('/program')
-    return { success: true }
-  }).catch((err) => {
-    return { success: false, message: err.message }
+    body: JSON.stringify({ stationCode: stationCode, dateTime: dateTime }),
   })
+    .then(async () => {
+      revalidatePath("/program")
+      return { success: true }
+    })
+    .catch((err) => {
+      return { success: false, message: err.message }
+    })
 }

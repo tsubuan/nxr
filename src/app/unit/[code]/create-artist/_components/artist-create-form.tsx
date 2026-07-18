@@ -1,8 +1,8 @@
-'use client'
-import { useRouter } from "next/navigation"
+"use client"
 import { notifications } from "@mantine/notifications"
-import { ArtistProps } from "@/lib/types/artist"
+import { useRouter } from "next/navigation"
 import { createArtist } from "@/lib/api/artist"
+import type { ArtistProps } from "@/lib/types/artist"
 import ArtistForm from "../../_components/artist-form"
 
 export default function ArtistCreateForm({ unitCode }: { unitCode: string }) {
@@ -10,8 +10,8 @@ export default function ArtistCreateForm({ unitCode }: { unitCode: string }) {
 
   const initialValues: ArtistProps = {
     id: 0,
-    code: '',
-    name: '',
+    code: "",
+    name: "",
     birthday: null,
     unitCode: unitCode,
     needFix: false,
@@ -24,20 +24,10 @@ export default function ArtistCreateForm({ unitCode }: { unitCode: string }) {
       if (res.success) {
         router.back()
       } else {
-        notifications.show({
-          title: 'Error',
-          color: 'red',
-          message: res.message,
-        })
+        notifications.show({ title: "Error", color: "red", message: res.message })
       }
     })
   }
 
-  return (
-    <ArtistForm
-      initialValues={initialValues}
-      onSubmit={onSubmit}
-      onCancel={router.back}
-    />
-  )
+  return <ArtistForm initialValues={initialValues} onSubmit={onSubmit} onCancel={router.back} />
 }

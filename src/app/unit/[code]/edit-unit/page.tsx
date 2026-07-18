@@ -1,11 +1,9 @@
-import { notFound } from "next/navigation"
 import { Container } from "@mantine/core"
+import { notFound } from "next/navigation"
 import { fetchUnitByCode } from "@/lib/api/artist"
 import UnitEditForm from "./_components/unit-edit-form"
 
-export default async function EditUnitPage({ params } : {
-  params: Promise<{ code: string }>,
-}) {
+export default async function EditUnitPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params
   const unit = await fetchUnitByCode(code)
 

@@ -1,9 +1,7 @@
-import { Program } from "@/lib/types/program"
 import CommonCard from "@/app/_components/common-card"
+import type { Program } from "@/lib/types/program"
 
-export default function ImportProgramCard(props: {
-  program: Program,
-}) {
+export default function ImportProgramCard(props: { program: Program }) {
   const program = props.program
 
   return (
@@ -17,7 +15,6 @@ export default function ImportProgramCard(props: {
       artists={program.artists}
       info={program.info}
       description={program.description}
-    >
-    </CommonCard>
+    ></CommonCard>
   )
 }

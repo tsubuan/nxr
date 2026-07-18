@@ -1,7 +1,7 @@
-'use server'
+"use server"
 import { revalidatePath } from "next/cache"
-import { api, ApiResponseType } from "./api"
-import { Template, TemplateProps } from "../types/template"
+import type { Template, TemplateProps } from "@/lib/types/template"
+import { type ApiResponseType, api } from "./api"
 
 export const fetchTemplates = async () => {
   const templates = await api(`template`).then((res) => res.json())
@@ -16,16 +16,13 @@ export const fetchTemplate = async (id: number) => {
 export async function deleteTemplate(id: number): Promise<ApiResponseType> {
   return await api(`template/${id}`, {
     method: "DELETE",
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
-    },
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
   }).then(async (res) => {
     if (res.ok) {
-      revalidatePath('/template')
+      revalidatePath("/template")
       return { success: true }
     }
-    return { success: false, message: 'Delete failed.' }
+    return { success: false, message: "Delete failed." }
   })
 }
 
@@ -33,8 +30,8 @@ export async function updateTemplate(props: TemplateProps): Promise<ApiResponseT
   return await api(`template/${props.id}`, {
     method: "PUT",
     headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
+      "Content-Type": "application/json",
+      Accept: "application/json",
     },
     body: JSON.stringify({
       code: props.code,
@@ -46,12 +43,12 @@ export async function updateTemplate(props: TemplateProps): Promise<ApiResponseT
       startTime: props.startTime,
       autoImport: props.autoImport,
       stationCode: props.stationCode,
-    })
+    }),
   }).then(async (res) => {
     const { ok } = res
     const d = await res.json()
     if (ok) {
-      revalidatePath('/template')
+      revalidatePath("/template")
       return { success: true }
     }
     return { success: false, message: d.message }
@@ -62,8 +59,8 @@ export async function createTemplate(props: TemplateProps): Promise<ApiResponseT
   return await api(`template`, {
     method: "POST",
     headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
+      "Content-Type": "application/json",
+      Accept: "application/json",
     },
     body: JSON.stringify({
       code: props.code,
@@ -75,13 +72,13 @@ export async function createTemplate(props: TemplateProps): Promise<ApiResponseT
       startTime: props.startTime,
       autoImport: props.autoImport,
       stationCode: props.stationCode,
-    })
+    }),
   }).then(async (res) => {
     const { ok } = res
     const d = await res.json()
     if (ok) {
-      revalidatePath('/template')
-      revalidatePath('/program')
+      revalidatePath("/template")
+      revalidatePath("/program")
       return { success: true }
     }
     return { success: false, message: d.message }

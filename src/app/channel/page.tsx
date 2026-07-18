@@ -2,7 +2,7 @@ import { notFound } from "next/navigation"
 import { fetchChannels } from "@/lib/api/channel"
 import ChannelList from "./_components/channel-list"
 
-export const dynamic = 'force-dynamic'
+export const dynamic = "force-dynamic"
 
 export default async function Channel() {
   const channels = await fetchChannels()
@@ -11,7 +11,5 @@ export default async function Channel() {
     notFound()
   }
 
-  return (
-    <ChannelList channels={channels} />
-  )
+  return <ChannelList channels={channels} />
 }

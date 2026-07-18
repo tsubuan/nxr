@@ -1,12 +1,10 @@
 import { Button } from "@mantine/core"
 import CommonCard from "@/app/_components/common-card"
-import { Program } from "@/lib/types/program"
+import type { Program } from "@/lib/types/program"
 import ImportButton from "./import-button"
 import classes from "./result-card.module.css"
 
-export default function ResultCard(props: {
-  program: Program,
-}) {
+export default function ResultCard(props: { program: Program }) {
   const { program } = props
 
   return (
@@ -23,18 +21,11 @@ export default function ResultCard(props: {
       description={program.description}
     >
       {program.id ? (
-        <Button
-          fullWidth
-          disabled
-          className={classes.button}
-          radius="md"
-          size="md"
-        >{program.code || "Imported"}</Button>
+        <Button fullWidth disabled className={classes.button} radius="md" size="md">
+          {program.code || "Imported"}
+        </Button>
       ) : (
-        <ImportButton
-          stationCode={program.stationCode}
-          dateTime={program.dateTime}
-        />
+        <ImportButton stationCode={program.stationCode} dateTime={program.dateTime} />
       )}
     </CommonCard>
   )

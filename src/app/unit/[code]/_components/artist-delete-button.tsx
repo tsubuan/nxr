@@ -1,14 +1,10 @@
-import { useRouter } from "next/navigation"
 import { ActionIcon, Text, Tooltip } from "@mantine/core"
 import { modals } from "@mantine/modals"
 import { IconTrash } from "@tabler/icons-react"
+import { useRouter } from "next/navigation"
 import { deleteArtist } from "@/lib/api/artist"
 
-export default function ArtistDeleteButton(props: {
-  id: number,
-  name: string,
-  unitCode: string,
-}) {
+export default function ArtistDeleteButton(props: { id: number; name: string; unitCode: string }) {
   const router = useRouter()
 
   const onConfirm = async (id: number) => {
@@ -19,22 +15,18 @@ export default function ArtistDeleteButton(props: {
 
   const openDeleteModal = () => {
     modals.openConfirmModal({
-      title: 'Delete artist',
+      title: "Delete artist",
       centered: true,
-      children: (
-        <Text size="md">
-          アーティスト「{props.name}」を削除しますか？
-        </Text>
-      ),
-      labels: { confirm: 'Delete', cancel: 'Cancel' },
-      confirmProps: { color: 'red' },
+      children: <Text size="md">アーティスト「{props.name}」を削除しますか？</Text>,
+      labels: { confirm: "Delete", cancel: "Cancel" },
+      confirmProps: { color: "red" },
       onConfirm: () => onConfirm(props.id),
     })
   }
 
   return (
     <Tooltip label="Delete Artist">
-      <ActionIcon variant={'subtle'} color={'red'} onClick={openDeleteModal}>
+      <ActionIcon variant={"subtle"} color={"red"} onClick={openDeleteModal}>
         <IconTrash />
       </ActionIcon>
     </Tooltip>

@@ -1,14 +1,12 @@
 import { ButtonGroup, Grid, Group } from "@mantine/core"
-import { Program } from "@/lib/types/program"
 import CommonCard from "@/app/_components/common-card"
-import ProgramEditButton from "./program-edit-button"
+import type { Program } from "@/lib/types/program"
 import ProgramDeleteButton from "./program-delete-button"
-import ProgramImportMenuButton from "./program-import-menu"
 import ProgramDetailButton from "./program-detail-button"
+import ProgramEditButton from "./program-edit-button"
+import ProgramImportMenuButton from "./program-import-menu"
 
-export default function ProgramCard(props: {
-  program: Program,
-}) {
+export default function ProgramCard(props: { program: Program }) {
   const { program } = props
 
   return (
@@ -24,15 +22,15 @@ export default function ProgramCard(props: {
       description={program.description}
       height={240}
     >
-      <Grid align={'center'} mx={1}>
-        <Grid.Col span={'auto'}>
+      <Grid align={"center"} mx={1}>
+        <Grid.Col span={"auto"}>
           <ButtonGroup>
             <ProgramImportMenuButton {...props} />
             <ProgramDetailButton {...props} />
           </ButtonGroup>
         </Grid.Col>
         <Grid.Col span={3}>
-          <Group justify={'flex-end'} gap={4}>
+          <Group justify={"flex-end"} gap={4}>
             <ProgramEditButton {...props} />
             <ProgramDeleteButton {...props} />
           </Group>

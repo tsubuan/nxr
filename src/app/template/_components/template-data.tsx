@@ -1,9 +1,9 @@
-import React from "react"
 import { Box, Text } from "@mantine/core"
-import { IconSun } from "@tabler/icons-react"
+import type { IconSun } from "@tabler/icons-react"
+import type React from "react"
 import classes from "./template-data.module.css"
 
-interface TemplateDataProps extends Omit<React.ComponentPropsWithoutRef<'div'>, 'title'> {
+interface TemplateDataProps extends Omit<React.ComponentPropsWithoutRef<"div">, "title"> {
   icon: typeof IconSun
   title: string
   description: string
@@ -17,8 +17,10 @@ export default function TemplateData({ icon: Icon, title, description, ...others
       </Box>
 
       <div>
-        <Text size="sm" className={classes.title}>{title}</Text>
-        <Text className={classes.description}>{description || '-'}</Text>
+        <Text size="sm" className={classes.title}>
+          {title}
+        </Text>
+        <Text className={classes.description}>{description || "-"}</Text>
       </div>
     </div>
   )

@@ -1,24 +1,18 @@
-'use client'
+"use client"
 
-import React from "react"
+import type React from "react"
 import { useRouter } from "next/navigation"
-import { MantineSize, Modal } from "@mantine/core"
+import { type MantineSize, Modal } from "@mantine/core"
 
 export default function CommonModal(props: {
-  title: string,
-  size?: number | MantineSize | string,
-  children: React.ReactNode,
+  title: string
+  size?: number | MantineSize | string
+  children: React.ReactNode
 }) {
   const router = useRouter()
 
   return (
-    <Modal
-      opened
-      onClose={router.back}
-      size={props.size || 'lg'}
-      title={props.title}
-      withCloseButton={false}
-    >
+    <Modal opened onClose={router.back} size={props.size || "lg"} title={props.title} withCloseButton={false}>
       {props.children}
     </Modal>
   )

@@ -1,11 +1,9 @@
-import { fetchChannel } from "@/lib/api/channel"
 import { notFound } from "next/navigation"
 import CommonModal from "@/app/_components/common-modal"
 import ChannelEditForm from "@/app/channel/_components/channel-edit-form"
+import { fetchChannel } from "@/lib/api/channel"
 
-export default async function ChannelEditPage(props: {
-  params: Promise<{ id: number }>
-}) {
+export default async function ChannelEditPage(props: { params: Promise<{ id: number }> }) {
   const { id } = await props.params
   const channel = await fetchChannel(id)
 

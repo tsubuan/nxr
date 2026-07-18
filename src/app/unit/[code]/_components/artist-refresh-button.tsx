@@ -1,13 +1,10 @@
-import { updateProfile } from "@/lib/api/profile"
 import { ActionIcon, Tooltip } from "@mantine/core"
 import { IconRefresh } from "@tabler/icons-react"
 import { useActionState } from "react"
+import { updateProfile } from "@/lib/api/profile"
 
-export default function ArtistRefreshButton(props: {
-  id: number,
-  code: string,
-}) {
-  const [state, refresh, isPending] = useActionState(async (currentState) => {
+export default function ArtistRefreshButton(props: { id: number; code: string }) {
+  const [_state, refresh, isPending] = useActionState(async (_currentState) => {
     await updateProfile(props.id)
     return true
   }, false)
@@ -15,13 +12,7 @@ export default function ArtistRefreshButton(props: {
   return (
     <Tooltip label="Refresh profile">
       <form action={refresh}>
-        <ActionIcon
-          variant="subtle"
-          size="md"
-          disabled={isPending}
-          component="button"
-          type="submit"
-        >
+        <ActionIcon variant="subtle" size="md" disabled={isPending} component="button" type="submit">
           <IconRefresh />
         </ActionIcon>
       </form>
