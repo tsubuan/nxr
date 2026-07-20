@@ -95,6 +95,8 @@ export async function deleteArtist(id: number): Promise<ApiResponseType> {
     },
   }).then(async (res) => {
     if (res.ok) {
+      revalidatePath('/unit')
+      revalidatePath('/artist')
       return { success: true }
     }
     return { success: false, message: "Delete failed." }

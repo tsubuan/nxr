@@ -4,7 +4,9 @@ import type { Unit } from "@/lib/types/artist"
 import UnitAddButton from "./unit-add-button"
 import UnitCard from "./unit-card"
 
-export default function UnitList(props: { units: Unit[] }) {
+export default function UnitList(props: {
+  units: Unit[]
+}) {
   const units = props.units
 
   return (
@@ -15,7 +17,7 @@ export default function UnitList(props: { units: Unit[] }) {
           code={unit.code}
           name={unit.name}
           avatarUrl={unit.avatarUrl}
-          artists={unit.artists.map((artist) => artist.name)}
+          artists={unit.artists}
         />
       ))}
       <Tooltip label="Add New Unit">
