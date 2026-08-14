@@ -1,6 +1,3 @@
-import "@mantine/core/styles.css"
-import "@mantine/notifications/styles.css"
-import "@mantine/dates/styles.css"
 import { ColorSchemeScript, MantineProvider, mantineHtmlProps } from "@mantine/core"
 import { DatesProvider } from "@mantine/dates"
 import { ModalsProvider } from "@mantine/modals"
@@ -8,6 +5,10 @@ import { Notifications } from "@mantine/notifications"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
 import type React from "react"
 import "dayjs/locale/ja"
+import "@mantine/core/styles.css"
+import "@mantine/dates/styles.css"
+import "@mantine/notifications/styles.css"
+import "@mantine/schedule/styles.css"
 
 export const metadata = { title: "NxR", description: "Next Radio" }
 

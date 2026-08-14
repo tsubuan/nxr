@@ -25,7 +25,7 @@ export default function UnitDeleteButton(props: { id: number; name: string; disa
   }
 
   return (
-    <ActionIcon variant={"subtle"} color={"red"} onClick={openDeleteModal} disabled={props.disabled}>
+    <ActionIcon variant="subtle" color="red" onClick={openDeleteModal} disabled={props.disabled}>
       <IconTrash />
     </ActionIcon>
   )

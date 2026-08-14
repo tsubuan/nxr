@@ -4,7 +4,7 @@ import Link from "next/link"
 
 export default function UnitEditButton(props: { code: string }) {
   return (
-    <ActionIcon size="lg" variant="subtle" color="primary" component={Link} href={`/unit/${props.code}/edit-unit`}>
+    <ActionIcon variant="subtle" color="primary" component={Link} href={`/unit/${props.code}/edit-unit`}>
       <IconEdit />
     </ActionIcon>
   )

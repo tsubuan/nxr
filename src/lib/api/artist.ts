@@ -103,6 +103,24 @@ export async function deleteArtist(id: number): Promise<ApiResponseType> {
   })
 }
 
+export async function reorderArtists(unitCode: string, ids: number[]): Promise<ApiResponseType> {
+  return await api(`artist/reorder/${unitCode}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify(ids),
+  }).then(async (res) => {
+    if (res.ok) {
+      revalidatePath('/unit')
+      revalidatePath('/artist')
+      return { success: true }
+    }
+    return { success: false, message: "Reorder failed." }
+  })
+}
+
 export async function createUnit(props: UnitProps): Promise<ApiResponseType> {
   return await api(`unit`, {
     method: "POST",
