@@ -3,9 +3,7 @@ import { IconRefresh } from "@tabler/icons-react"
 import { useActionState } from "react"
 import { updateProfile } from "@/lib/api/profile"
 
-export default function ArtistRefreshButton({ id }: {
-  id: number
-}) {
+export default function ArtistRefreshButton({ id }: { id: number }) {
   const [_state, refresh, isPending] = useActionState(async (_currentState) => {
     await updateProfile(id)
     return true

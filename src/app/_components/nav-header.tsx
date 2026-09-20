@@ -4,6 +4,7 @@ import {
   IconBookmark,
   IconBooks,
   IconBuildingBroadcastTower,
+  IconCalendar,
   IconMenu2,
   IconRadio,
   IconSearch,
@@ -16,6 +17,7 @@ import styles from "./nav-header.module.css"
 import ToggleMode from "./toggle-mode"
 
 const links = [
+  { link: "/schedule", label: "Schedule", icon: <IconCalendar /> },
   { link: "/program", label: "Program", icon: <IconRadio /> },
   { link: "/search", label: "Search", icon: <IconSearch /> },
   { link: "/template", label: "Template", icon: <IconBookmark /> },

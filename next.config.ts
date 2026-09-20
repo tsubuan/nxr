@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
       allowedOrigins: ["tsubuan.com", "tsubuan.com:7300","localhost"],
     },
   },
+  reactStrictMode: false,
 }
 
 export default nextConfig

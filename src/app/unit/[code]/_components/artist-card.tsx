@@ -28,19 +28,13 @@ export default function ArtistCard(props: {
   }
 
   return (
-    <Card
-      ref={ref}
-      padding="xs"
-      withBorder
-      orientation="horizontal"
-      style={styles}
-      w={{ base: 400, md: 480 }}>
+    <Card ref={ref} padding="xs" withBorder orientation="horizontal" style={styles} w={{ base: 400, md: 480 }}>
       <Card.Section inheritPadding px="xs">
         <Center h={cardHeight}>
           <IconGripVertical
             ref={handleRef}
             style={{
-              cursor: "grab"
+              cursor: "grab",
             }}
           />
         </Center>

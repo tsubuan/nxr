@@ -95,8 +95,8 @@ export async function deleteArtist(id: number): Promise<ApiResponseType> {
     },
   }).then(async (res) => {
     if (res.ok) {
-      revalidatePath('/unit')
-      revalidatePath('/artist')
+      revalidatePath("/unit")
+      revalidatePath("/artist")
       return { success: true }
     }
     return { success: false, message: "Delete failed." }
@@ -113,8 +113,8 @@ export async function reorderArtists(unitCode: string, ids: number[]): Promise<A
     body: JSON.stringify(ids),
   }).then(async (res) => {
     if (res.ok) {
-      revalidatePath('/unit')
-      revalidatePath('/artist')
+      revalidatePath("/unit")
+      revalidatePath("/artist")
       return { success: true }
     }
     return { success: false, message: "Reorder failed." }

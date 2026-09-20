@@ -27,11 +27,7 @@ export default function UnionForm(props: {
         <Stack gap={"md"}>
           <TextInput withAsterisk label="Code" key={form.key("code")} {...form.getInputProps("code")} />
           <TextInput withAsterisk label="Name" key={form.key("name")} {...form.getInputProps("name")} />
-          <Switch
-            label="Checked"
-            key={form.key("checked")}
-            {...form.getInputProps("checked", { type: "checkbox" })}
-          />
+          <Switch label="Checked" key={form.key("checked")} {...form.getInputProps("checked", { type: "checkbox" })} />
           <NumberInput
             label="SortOrder"
             key={form.key("sortOrder")}

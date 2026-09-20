@@ -8,7 +8,7 @@ export default function SearchResults(props: { programs: ReadonlyArray<Program> 
   return (
     <Flex justify={"flex-start"} wrap={"wrap"} gap={"md"} w={"100%"}>
       {programs.map((program) => (
-        <ResultCard key={program.stationCode+program.dateTime} program={program} />
+        <ResultCard key={program.stationCode + program.dateTime} program={program} />
       ))}
     </Flex>
   )

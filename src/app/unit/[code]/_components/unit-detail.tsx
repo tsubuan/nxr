@@ -5,7 +5,6 @@ import type { Unit } from "@/lib/types/artist"
 import ArtistList from "./artist-list"
 
 export default function UnitDetail({ unit }: { unit: Unit }) {
-
   return (
     <Container fluid>
       <ArtistList unit={unit} />
