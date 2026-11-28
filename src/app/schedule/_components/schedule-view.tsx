@@ -42,6 +42,7 @@ export default function ScheduleView({ initialView }: { initialView: ScheduleVie
             </HoverCard.Dropdown>
           </HoverCard>
         ),
+        eventOverlapMode: "cascade",
       }}
       monthViewProps={{
         renderEvent: (event, props) => (

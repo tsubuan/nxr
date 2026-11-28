@@ -19,7 +19,7 @@ export default function ProgramImportMenuButton(props: { program: Program }) {
           component={Link}
           leftSection={<IconBookmark />}
           disabled={!!templateCode}
-          href={`/program/create-template/${id}`}
+          href={`/program/template/${id}`}
         >
           Create Template
         </Menu.Item>
